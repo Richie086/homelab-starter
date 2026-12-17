@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 ## [Unreleased]
 
 ### Added
+- Suggested folder layout for your own and third-party repositories.
+- Netdata monitoring guide.
+- Optional guide to Codex, Grok and Cursor, and an `AGENTS.md`.
 - VS Code comfort, sounds and reminders, and Ansible guides, with `scripts/chime.py` and templates.
 - `scripts/doctor.py`, a read-only check of the setup.
 - macOS setup guide, macOS tests in CI, and **Security:** deny rules for reading the macOS keychain.

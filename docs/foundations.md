@@ -13,7 +13,7 @@ Pick one, finish it, then pick the next.
 | 5 | **DHCP** from that server | one place for addresses and reservations | 4 |
 | 6 | Backups | copies off the box, with a tested restore | 3 |
 | 7 | HTTPS certificates (Let's Encrypt, DNS challenge) | no more browser warnings | a domain you own |
-| 8 | Monitoring (Uptime Kuma, Netdata or Checkmk) | you hear about failures first | 3 |
+| 8 | [Monitoring](monitoring.md) (Netdata, Uptime Kuma or Checkmk) | you hear about failures first | 3 |
 | 9 | Remote access (WireGuard or Tailscale) | get home without open ports | 3 |
 | 10 | [Vault or OpenBao](secrets.md) | secrets for your scripts and services | 6 first |
 

@@ -36,7 +36,7 @@ def test_no_personal_details():
 
 
 def test_only_example_addresses():
-    generic = ("192.168.1.", "192.168.0.0", "10.0.0.0", "172.16.0.0", "255.255.255.0")
+    generic = ("127.0.0.1", "192.168.1.", "192.168.0.0", "10.0.0.0", "172.16.0.0", "255.255.255.0")
     for f in text_files():
         for m in re.finditer(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", read(f)):
             ip = str(ipaddress.ip_address(m.group()))

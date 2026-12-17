@@ -14,7 +14,7 @@ Then type **`/setup`**. Claude takes you through the rest, one step at a time.
 
 Prefer reading? Follow these in order:
 
-1. [Working with Claude](docs/working-with-claude.md)
+1. [Working with Claude](docs/working-with-claude.md) and [where to keep your repositories](docs/folders.md)
 2. [Your rules](docs/your-rules.md)
 3. [Keys that need you](docs/keys.md)
 4. [Git habits](docs/git-safety.md), then [issues, boards and Actions](docs/github-history.md)
@@ -36,7 +36,7 @@ Prefer reading? Follow these in order:
 | **DNS** | turns names into addresses; the server that does it is your resolver |
 | **DHCP** | hands each device its address |
 
-Optional extras, any time: [comfortable VS Code](docs/vscode-comfort.md), [sounds and reminders](docs/alerts.md) and [Ansible](docs/ansible.md).
+Optional extras, any time: [comfortable VS Code](docs/vscode-comfort.md), [sounds and reminders](docs/alerts.md), [Ansible](docs/ansible.md), [monitoring with Netdata](docs/monitoring.md) and [other AI assistants](docs/other-assistants.md).
 
 ## Before you begin
 
