@@ -34,4 +34,6 @@ Keep `.setup/progress.md` (gitignored): system, finished stages, choices made, o
 7. **Foundations.** Ask: "Are you interested in setting up any of the foundations: your own DNS server, DHCP, and so on?" Show the menu in `docs/foundations.md`, recommend an order based on their report and hardware, and let them pick.
 8. **One project at a time.** For each pick: a new private repo for their home setup (not this one), set up with the steps in `docs/git-safety.md` in that order, with a `CLAUDE.md` from `templates/project-CLAUDE.md` and a written plan with a rollback. They run the commit and push commands. Then have them open the new folder in a new window and continue there in small steps with a check after each.
 
+**Extras, offered once and at any time:** VS Code comfort (`docs/vscode-comfort.md`), a done chime and reminders (`docs/alerts.md`; show any hook before adding it to their settings) and Ansible (`docs/ansible.md`).
+
 End each stage with what was done, what was not, and what's next.

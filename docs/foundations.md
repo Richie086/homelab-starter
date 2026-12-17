@@ -17,6 +17,8 @@ Pick one, finish it, then pick the next.
 | 9 | Remote access (WireGuard or Tailscale) | get home without open ports | 3 |
 | 10 | [Vault or OpenBao](secrets.md) | secrets for your scripts and services | 6 first |
 
+Once you have more than one machine, [automate with Ansible](ansible.md).
+
 Also worth a look: a second DNS server, a separate Wi-Fi network for IoT devices, a UPS, a start page for your services.
 
 The server side runs on Linux whichever system your desktop uses.

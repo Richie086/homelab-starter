@@ -1,0 +1,6 @@
+[Unit]
+Description=Chime reminder
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/.claude/scripts/chime.py

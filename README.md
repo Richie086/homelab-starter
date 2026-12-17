@@ -36,6 +36,8 @@ Prefer reading? Follow these in order:
 | **DNS** | turns names into addresses; the server that does it is your resolver |
 | **DHCP** | hands each device its address |
 
+Optional extras, any time: [comfortable VS Code](docs/vscode-comfort.md), [sounds and reminders](docs/alerts.md) and [Ansible](docs/ansible.md).
+
 ## Before you begin
 
 - **Your own network only.** Scan and change networks you own or run. Never a work, school, hotel or neighbor's network.
@@ -55,6 +57,7 @@ The scripts' tests run on Linux, macOS and Windows in CI. The install steps have
 | `templates/` | rules, `/feature` skill, hooks and settings to copy |
 | `scripts/doctor.py` | checks your setup and says what to fix |
 | `scripts/protect_repo.py` | require pull requests and turn off auto-merge on a repo |
+| `scripts/chime.py` | a chime for Claude hooks and timed reminders |
 | `scripts/scan.py` | network inventory; needs Python 3.10+ and nmap |
 
 ## Development
