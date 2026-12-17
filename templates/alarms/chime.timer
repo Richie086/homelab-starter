@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekday reminders
+
+[Timer]
+OnCalendar=Mon..Fri 07:00
+OnCalendar=Mon..Fri 23:00
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,9 @@
+---
+- name: Practice on this computer only
+  hosts: localhost
+  tasks:
+    - name: Leave a note in the home folder
+      ansible.builtin.copy:
+        dest: "{{ ansible_facts['env']['HOME'] }}/ansible-was-here.txt"
+        content: "Managed by Ansible.\n"
+        mode: "0644"

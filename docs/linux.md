@@ -36,10 +36,12 @@ In VS Code press `Ctrl+Shift+X`, search **Claude Code**, check the publisher is 
 
 ## 4. Get this repo
 
-On GitHub click **Use this template** (not Fork: a fork doesn't run the checks until you enable them). Sign in, then clone **your** copy:
+On GitHub click **Use this template** (not Fork: a fork doesn't run the checks until you enable them). Sign in, then clone **your** copy into [the folder layout](folders.md):
 
 ```bash
 gh auth login
+mkdir -p ~/Repositories/{own,third-party}
+cd ~/Repositories/own
 git clone https://github.com/<your-account>/homelab-starter.git
 code homelab-starter
 ```
