@@ -1,6 +1,6 @@
 # Working with Claude
 
-Same on Linux and Windows.
+Same on every system; on a Mac, use `Cmd` where this says `Ctrl`.
 
 ## Before your first message
 

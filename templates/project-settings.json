@@ -56,7 +56,10 @@
       "Read(~/.netrc)",
       "Read(~/.kube/config)",
       "Read(~/.docker/config.json)",
-      "Read(~/.vault-token)"
+      "Read(~/.vault-token)",
+      "Read(~/Library/Keychains/**)",
+      "Bash(security find-*)",
+      "Bash(security dump-keychain*)"
     ]
   }
 }

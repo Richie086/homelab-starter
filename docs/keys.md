@@ -23,6 +23,7 @@ Each use needs the key's PIN and a touch. **Don't touch it unless you just start
 | System | Do this |
 |---|---|
 | Linux | `ssh-add -c <key>` asks you to confirm each use (needs an askpass program such as `ssh-askpass`). Some desktop keyrings load keys for you: check `ssh-add -l` |
+| macOS | See [keys on a Mac](macos.md#keys-on-a-mac) |
 | Windows | The OpenSSH Authentication Agent service **stores added keys and doesn't ask again**, even after a reboot. Don't `ssh-add` keys that reach servers; type the passphrase or use a security key |
 
 Never turn on agent forwarding (`ForwardAgent`) to a machine you don't fully control.

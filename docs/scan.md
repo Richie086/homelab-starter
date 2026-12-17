@@ -1,13 +1,13 @@
 # Take stock of your network
 
-Only a network you own or run. Find your subnet on your system's page: [Linux](linux.md) or [Windows](windows.md).
+Only a network you own or run. Find your subnet on your system's page: [Linux](linux.md), [macOS](macos.md) or [Windows](windows.md).
 
 ## Scan
 
 | | Command |
 |---|---|
-| Linux | `python3 scripts/scan.py 192.168.1.0/24` |
-| Linux, with MAC addresses | `python3 scripts/scan.py 192.168.1.0/24 --sudo` |
+| Linux and macOS | `python3 scripts/scan.py 192.168.1.0/24` |
+| Linux and macOS, with MAC addresses | `python3 scripts/scan.py 192.168.1.0/24 --sudo` |
 | Windows | `py scripts\scan.py 192.168.1.0/24` |
 | Windows, with MAC addresses | the same, in an Administrator terminal |
 
