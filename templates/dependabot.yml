@@ -1,0 +1,7 @@
+# Copy to .github/dependabot.yml and add your language's ecosystem.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

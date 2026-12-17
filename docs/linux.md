@@ -1,0 +1,60 @@
+# Linux setup
+
+Written for Ubuntu and Debian. On other distributions use your package manager.
+
+## 1. VS Code
+
+Download the `.deb` from <https://code.visualstudio.com/download>, then, in the download folder:
+
+```bash
+sudo apt install ./code_*.deb
+```
+
+Answer **Yes** when asked to add Microsoft's repository, so `apt` keeps it updated. Avoid the Flatpak build: it is sandboxed, and the terminal inside it can't see your system's tools normally.
+
+## 2. Tools
+
+```bash
+sudo apt update
+sudo apt install git python3 nmap pipx
+pipx install pre-commit
+pipx ensurepath
+```
+
+Install `gh`, the GitHub CLI, from [GitHub's own apt repository](https://github.com/cli/cli/blob/trunk/docs/install_linux.md): the versions in Ubuntu and Debian are too old.
+
+Open a new terminal, then tell Git who you are. Use your GitHub `noreply` address (GitHub, Settings, Emails) so your real one isn't published:
+
+```bash
+git config --global user.name "<your name>"
+git config --global user.email "<id+you>@users.noreply.github.com"
+```
+
+## 3. Claude Code extension
+
+In VS Code press `Ctrl+Shift+X`, search **Claude Code**, check the publisher is **Anthropic** (ID `anthropic.claude-code`), and install. It includes its own copy of Claude Code, so there is nothing else to install. You need a paid Claude plan or a Console account.
+
+## 4. Get this repo
+
+On GitHub click **Use this template** (not Fork: a fork doesn't run the checks until you enable them). Sign in, then clone **your** copy:
+
+```bash
+gh auth login
+git clone https://github.com/<your-account>/homelab-starter.git
+code homelab-starter
+```
+
+VS Code asks whether you trust the folder. Read `CLAUDE.md` and `.claude/` first (Restricted Mode), then trust it.
+
+## 5. Open Claude
+
+Click the Claude icon at the top right of the editor and sign in. Follow [working with Claude](working-with-claude.md), then type `/setup`.
+
+## Linux notes
+
+| Thing | Where or how |
+|---|---|
+| Your global rules | `~/.claude/CLAUDE.md` |
+| Find your subnet | `ip -4 route`, a line like `192.168.1.0/24 dev ...` |
+| Scan | `python3 scripts/scan.py 192.168.1.0/24` |
+| Scan with MAC addresses | add `--sudo`, and run it yourself in the terminal |

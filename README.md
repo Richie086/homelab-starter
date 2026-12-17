@@ -1,0 +1,84 @@
+# homelab-starter
+
+Set up VS Code and Claude Code, give Claude sensible house rules, lock down keys and Git, take stock of your home network, and then build the basics (DNS, DHCP and more) one step at a time.
+
+## Start here
+
+Pick your system and follow its page to the end. It finishes with Claude open in your copy of this repo.
+
+- **[Linux](docs/linux.md)**
+- **[Windows](docs/windows.md)**
+
+Then type **`/setup`**. Claude takes you through the rest, one step at a time.
+
+Prefer reading? Follow these in order:
+
+1. [Working with Claude](docs/working-with-claude.md)
+2. [Your rules](docs/your-rules.md)
+3. [Keys that need you](docs/keys.md)
+4. [Git habits](docs/git-safety.md), then [issues, boards and Actions](docs/github-history.md)
+5. [Scan your network](docs/scan.md)
+6. [The foundations](docs/foundations.md), with [secrets and Vault](docs/secrets.md)
+
+## Words used here
+
+| Word | Meaning |
+|---|---|
+| **Repository (repo)** | a project folder whose history Git records |
+| **Clone** | download your own working copy |
+| **Commit** | a saved, described set of changes |
+| **Branch** | a separate line of work; `main` is the one that counts |
+| **Pull request (PR)** | "please review and merge my branch" |
+| **CI** | checks GitHub runs on every pull request |
+| **Ruleset** | GitHub's rules for what may change `main` |
+| **Subnet** | your home network's address range, like `192.168.1.0/24` |
+| **DNS** | turns names into addresses; the server that does it is your resolver |
+| **DHCP** | hands each device its address |
+
+## Before you begin
+
+- **Your own network only.** Scan and change networks you own or run. Never a work, school, hotel or neighbor's network.
+- **Claude sends what it reads to Anthropic.** That includes a scan report if you ask Claude to look at it.
+- **Your scan stays on your machine.** `reports/` and `.setup/` are gitignored. Don't force-add them, above all in a public copy.
+- **The guardrails are not a sandbox.** [`.claude/settings.json`](.claude/settings.json) blocks some commands by prefix. Use Manual mode and read each permission prompt.
+- **Don't open a stranger's repo in Claude blind.** `CLAUDE.md` and `.claude/` steer the AI. Read them first.
+
+The scripts' tests run on Linux and Windows in CI. The install steps have not been walked through on a clean machine; please open an issue where they're wrong.
+
+## What's here
+
+| Path | What it is |
+|---|---|
+| `docs/linux.md`, `docs/windows.md` | install and first run, per system |
+| `.claude/skills/setup/` | the guided `/setup` flow |
+| `templates/` | rules, `/feature` skill, hooks and settings to copy |
+| `scripts/protect_repo.py` | require pull requests and turn off auto-merge on a repo |
+| `scripts/scan.py` | network inventory; needs Python 3.10+ and nmap |
+
+## Development
+
+```bash
+uv sync
+uv run ruff check
+uv run pytest -q
+pre-commit install   # gitleaks, no commits on main
+```
+
+## Secrets
+
+This repo uses no secrets and has no Vault paths. Don't add any.
+
+## Current status
+
+- [x] Linux and Windows install guides
+- [x] Guided `/setup` and rule templates
+- [x] Network scan with a local report
+- [x] Keys, Git protection, AI review and secrets guidance
+- [ ] `protect_repo.py --apply` run against a real repo
+- [x] Foundations menu (DNS, DHCP and more)
+- [ ] Walked through on a clean Linux machine
+- [ ] Walked through on a clean Windows machine
+
+## License
+
+[MIT](LICENSE)

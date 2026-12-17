@@ -1,0 +1,18 @@
+# Secrets never live in this repo.
+.env*
+*.pem
+*.key
+*.har
+id_*
+credentials.json
+
+# Your scan reports and setup notes describe your home network. Never commit them.
+reports/
+.setup/
+
+# Tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
