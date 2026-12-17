@@ -29,6 +29,10 @@ The script turns auto-merge off, makes the Actions token read-only, turns on Dep
 
 On a **private** repo, rulesets need a paid GitHub plan. Without one the script still applies the other settings; rely on the commit hook and never push to `main`.
 
+## See it work
+
+Before relying on any of this, [break it on purpose](break-it.md) in a throwaway project.
+
 ## Who reviews
 
 **Working alone:** GitHub won't let you approve your own pull request, so the approval count is 0 and **your reading the diff and pressing Merge is the review**. Do it in the browser.
