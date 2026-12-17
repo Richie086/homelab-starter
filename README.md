@@ -53,6 +53,7 @@ The scripts' tests run on Linux, macOS and Windows in CI. The install steps have
 | `docs/linux.md`, `docs/macos.md`, `docs/windows.md` | install and first run, per system |
 | `.claude/skills/setup/` | the guided `/setup` flow |
 | `templates/` | rules, `/feature` skill, hooks and settings to copy |
+| `scripts/doctor.py` | checks your setup and says what to fix |
 | `scripts/protect_repo.py` | require pull requests and turn off auto-merge on a repo |
 | `scripts/scan.py` | network inventory; needs Python 3.10+ and nmap |
 
