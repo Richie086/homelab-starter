@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 ## [Unreleased]
 
 ### Added
+- "Break it on purpose" exercise for seeing the hooks and ruleset refuse mistakes.
 - Suggested folder layout for your own and third-party repositories.
 - Netdata monitoring guide.
 - Optional guide to Codex, Grok and Cursor, and an `AGENTS.md`.
