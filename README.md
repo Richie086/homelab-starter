@@ -7,6 +7,7 @@ Set up VS Code and Claude Code, give Claude sensible house rules, lock down keys
 Pick your system and follow its page to the end. It finishes with Claude open in your copy of this repo.
 
 - **[Linux](docs/linux.md)**
+- **[macOS](docs/macos.md)**
 - **[Windows](docs/windows.md)**
 
 Then type **`/setup`**. Claude takes you through the rest, one step at a time.
@@ -43,13 +44,13 @@ Prefer reading? Follow these in order:
 - **The guardrails are not a sandbox.** [`.claude/settings.json`](.claude/settings.json) blocks some commands by prefix. Use Manual mode and read each permission prompt.
 - **Don't open a stranger's repo in Claude blind.** `CLAUDE.md` and `.claude/` steer the AI. Read them first.
 
-The scripts' tests run on Linux and Windows in CI. The install steps have not been walked through on a clean machine; please open an issue where they're wrong.
+The scripts' tests run on Linux, macOS and Windows in CI. The install steps have not been walked through on a clean machine; please open an issue where they're wrong.
 
 ## What's here
 
 | Path | What it is |
 |---|---|
-| `docs/linux.md`, `docs/windows.md` | install and first run, per system |
+| `docs/linux.md`, `docs/macos.md`, `docs/windows.md` | install and first run, per system |
 | `.claude/skills/setup/` | the guided `/setup` flow |
 | `templates/` | rules, `/feature` skill, hooks and settings to copy |
 | `scripts/protect_repo.py` | require pull requests and turn off auto-merge on a repo |
@@ -70,13 +71,14 @@ This repo uses no secrets and has no Vault paths. Don't add any.
 
 ## Current status
 
-- [x] Linux and Windows install guides
+- [x] Linux, macOS and Windows install guides
 - [x] Guided `/setup` and rule templates
 - [x] Network scan with a local report
 - [x] Keys, Git protection, AI review and secrets guidance
-- [ ] `protect_repo.py --apply` run against a real repo
+- [x] `protect_repo.py --apply` run against a real repo
 - [x] Foundations menu (DNS, DHCP and more)
 - [ ] Walked through on a clean Linux machine
+- [ ] Walked through on a clean Mac
 - [ ] Walked through on a clean Windows machine
 
 ## License

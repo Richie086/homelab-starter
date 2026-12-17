@@ -1,4 +1,4 @@
-# gitleaks + lint + tests on every PR and push to main, on Linux and Windows.
+# gitleaks + lint + tests on every PR and push to main, on Linux, Windows and macOS.
 # Actions are pinned to commit SHAs; bump them deliberately.
 name: ci
 
@@ -36,6 +36,18 @@ jobs:
 
   windows:
     runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.5"
+      - run: uv sync --locked
+      - run: uv run pytest -q
+
+  macos:
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

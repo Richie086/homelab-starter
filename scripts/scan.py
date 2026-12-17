@@ -107,7 +107,7 @@ def to_markdown(net: str, hosts: list[dict], when: str) -> str:
 
 def run_nmap(net: ipaddress.IPv4Network, sudo: bool) -> str:
     if not shutil.which("nmap"):
-        raise ScanError("nmap is not installed or not on PATH (see docs/linux.md or windows.md)")
+        raise ScanError("nmap is not installed or not on PATH (see the install page for your system in docs/)")
     argv = ["nmap", "-sV", "--version-light", "--top-ports", "100", "-oX", "-", str(net)]
     if sudo:
         argv.insert(0, "sudo")
@@ -120,7 +120,7 @@ def run_nmap(net: ipaddress.IPv4Network, sudo: bool) -> str:
 
 
 def write_private(path: Path, text: str) -> None:
-    # The mode protects the file on Linux; Windows relies on the folder's permissions.
+    # The mode protects the file on Linux and macOS; Windows relies on the folder's permissions.
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         f.write(text)
@@ -129,11 +129,11 @@ def write_private(path: Path, text: str) -> None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("subnet", help="your LAN, e.g. 192.168.1.0/24")
-    ap.add_argument("--sudo", action="store_true", help="Linux: get MAC addresses via sudo")
+    ap.add_argument("--sudo", action="store_true", help="Linux/macOS: get MAC addresses via sudo")
     args = ap.parse_args(argv)
     try:
         if args.sudo and WINDOWS:
-            raise ScanError("--sudo is for Linux; on Windows use an Administrator terminal")
+            raise ScanError("--sudo is for Linux and macOS; on Windows use an Administrator terminal")
         net = validate_target(args.subnet)
         print(f"Scanning {net}; this can take a few minutes...", file=sys.stderr)
         hosts = parse(run_nmap(net, args.sudo))

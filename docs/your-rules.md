@@ -10,7 +10,7 @@ Rules are short instructions Claude reads at the start of every session. Start f
 
 | System | Save it as |
 |---|---|
-| Linux | `~/.claude/CLAUDE.md` |
+| Linux and macOS | `~/.claude/CLAUDE.md` |
 | Windows | `%USERPROFILE%\.claude\CLAUDE.md` |
 
 Optionally copy [the infrastructure rules](../templates/infra.md) to `docs/infra.md` inside that `.claude` folder. If you don't, delete the Infrastructure section from your `CLAUDE.md`.
