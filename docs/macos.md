@@ -38,6 +38,8 @@ git clone https://github.com/<your-account>/homelab-starter.git
 code homelab-starter
 ```
 
+Check your setup at any time with `python3 scripts/doctor.py`. It only reads, and says what to fix.
+
 VS Code asks whether you trust the folder. Read `CLAUDE.md` and `.claude/` first (Restricted Mode), then trust it.
 
 ## 5. Open Claude
