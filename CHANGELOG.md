@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 ## [Unreleased]
 
 ### Added
+- Guide to automating browsers and apps: Claude in Chrome, Playwright, computer use and MCP bridges.
 - Optional YubiKey guide (commit signing, account sign-in, Vault), offered during `/setup`.
 - Backup and restore guide with restic; backups now come before DNS in the foundations order.
 - "Break it on purpose" exercise for seeing the hooks and ruleset refuse mistakes.

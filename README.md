@@ -36,7 +36,7 @@ Prefer reading? Follow these in order:
 | **DNS** | turns names into addresses; the server that does it is your resolver |
 | **DHCP** | hands each device its address |
 
-Optional extras, any time: [a YubiKey](docs/yubikey.md), [comfortable VS Code](docs/vscode-comfort.md), [sounds and reminders](docs/alerts.md), [Ansible](docs/ansible.md), [monitoring with Netdata](docs/monitoring.md) and [other AI assistants](docs/other-assistants.md).
+Optional extras, any time: [browser and app automation](docs/automation.md), [a YubiKey](docs/yubikey.md), [comfortable VS Code](docs/vscode-comfort.md), [sounds and reminders](docs/alerts.md), [Ansible](docs/ansible.md), [monitoring with Netdata](docs/monitoring.md) and [other AI assistants](docs/other-assistants.md).
 
 ## Before you begin
 
@@ -83,6 +83,7 @@ This repo uses no secrets and has no Vault paths. Don't add any.
 - [x] Foundations menu (DNS, DHCP and more)
 - [ ] Backup guide's commands run end to end
 - [ ] YubiKey guide's steps tried on each system and service
+- [ ] Automation guide's steps tried
 - [x] Break-on-purpose exercise (commit refusals tried; the push refusal not yet)
 - [ ] Walked through on a clean Linux machine
 - [ ] Walked through on a clean Mac
