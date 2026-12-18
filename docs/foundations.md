@@ -9,13 +9,13 @@ Pick one, finish it, then pick the next.
 | 1 | [Password manager](secrets.md) + 2FA | a safe home for every password | nothing |
 | 2 | Router hygiene + address plan | known ranges for router, servers and clients | router login |
 | 3 | An always-on box | somewhere to run services | mini PC or Raspberry Pi; Proxmox if you want VMs |
-| 4 | **DNS server** (Technitium, Pi-hole or AdGuard Home) | names for your devices, ad and malware blocking | 3 |
-| 5 | **DHCP** from that server | one place for addresses and reservations | 4 |
-| 6 | Backups | copies off the box, with a tested restore | 3 |
+| 4 | [Backups](backups.md) | copies off the box, with a tested restore | 3 |
+| 5 | **DNS server** (Technitium, Pi-hole or AdGuard Home) | names for your devices, ad and malware blocking | 3, 4 first |
+| 6 | **DHCP** from that server | one place for addresses and reservations | 5 |
 | 7 | HTTPS certificates (Let's Encrypt, DNS challenge) | no more browser warnings | a domain you own |
 | 8 | [Monitoring](monitoring.md) (Netdata, Uptime Kuma or Checkmk) | you hear about failures first | 3 |
 | 9 | Remote access (WireGuard or Tailscale) | get home without open ports | 3 |
-| 10 | [Vault or OpenBao](secrets.md) | secrets for your scripts and services | 6 first |
+| 10 | [Vault or OpenBao](secrets.md) | secrets for your scripts and services | 4 first |
 
 Once you have more than one machine, [automate with Ansible](ansible.md).
 

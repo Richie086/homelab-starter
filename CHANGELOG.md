@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 ## [Unreleased]
 
 ### Added
+- Backup and restore guide with restic; backups now come before DNS in the foundations order.
 - "Break it on purpose" exercise for seeing the hooks and ruleset refuse mistakes.
 - Suggested folder layout for your own and third-party repositories.
 - Netdata monitoring guide.
