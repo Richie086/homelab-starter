@@ -1,6 +1,6 @@
 # The foundations
 
-Pick one, finish it, then pick the next. Before DNS or DHCP, read [when it breaks](troubleshooting.md).
+Pick one, finish it, then pick the next. Before DNS or DHCP, read [when it breaks](troubleshooting.md). Want one place to store and copy data? See [choosing a NAS](nas.md).
 
 ## Suggested order
 
