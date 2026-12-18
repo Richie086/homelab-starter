@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 ## [Unreleased]
 
 ### Added
+- "When it breaks" page: DNS server down, DHCP rollback and a lost security key.
 - Guide to automating browsers and apps: Claude in Chrome, Playwright, computer use and MCP bridges.
 - Optional YubiKey guide (commit signing, account sign-in, Vault), offered during `/setup`.
 - Backup and restore guide with restic; backups now come before DNS in the foundations order.

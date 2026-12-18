@@ -19,7 +19,7 @@ Prefer reading? Follow these in order:
 3. [Keys that need you](docs/keys.md); have a security key? [Use it everywhere](docs/yubikey.md) (optional)
 4. [Git habits](docs/git-safety.md), then [issues, boards and Actions](docs/github-history.md); [break it on purpose](docs/break-it.md) to see it work
 5. [Scan your network](docs/scan.md)
-6. [The foundations](docs/foundations.md), including [backups](docs/backups.md) and [secrets and Vault](docs/secrets.md)
+6. [The foundations](docs/foundations.md), including [backups](docs/backups.md) and [secrets and Vault](docs/secrets.md); keep [when it breaks](docs/troubleshooting.md) handy
 
 ## Words used here
 
@@ -84,6 +84,7 @@ This repo uses no secrets and has no Vault paths. Don't add any.
 - [ ] Backup guide's commands run end to end
 - [ ] YubiKey guide's steps tried on each system and service
 - [ ] Automation guide's steps tried
+- [ ] Recovery steps in "when it breaks" rehearsed
 - [x] Break-on-purpose exercise (commit refusals tried; the push refusal not yet)
 - [ ] Walked through on a clean Linux machine
 - [ ] Walked through on a clean Mac

@@ -60,4 +60,4 @@ The easiest place to lock yourself out. Do the accounts first.
 
 ## Lost a key?
 
-Sign in with the other one, remove the lost key from every account above and its SSH key from GitHub and your servers, then add a replacement. Keeping a list of where each key is registered makes this quick.
+Follow [lost security key](troubleshooting.md#lost-security-key). Keeping a list of where each key is registered makes it quick.
