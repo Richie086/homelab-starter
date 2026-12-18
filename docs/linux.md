@@ -62,3 +62,4 @@ Click the Claude icon at the top right of the editor and sign in. Follow [workin
 | Find your subnet | `ip -4 route`, a line like `192.168.1.0/24 dev ...` |
 | Scan | `python3 scripts/scan.py 192.168.1.0/24` |
 | Scan with MAC addresses | add `--sudo`, and run it yourself in the terminal |
+- **Security key says "agent refused operation"?** GNOME's built-in SSH agent can't use `ed25519-sk` keys. Skip the agent for one command with `SSH_AUTH_SOCK= git commit`, or for a server with `IdentityAgent none` in `~/.ssh/config`.

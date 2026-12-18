@@ -16,7 +16,7 @@ Set a passphrase. Note that an SSH agent then remembers the unlocked key, and ev
 ssh-keygen -t ed25519-sk -O verify-required
 ```
 
-Each use needs the key's PIN and a touch. **Don't touch it unless you just started something that needs it.** Buy two and register both, so a lost key doesn't lock you out.
+Each use needs the key's PIN and a touch. To use it for your accounts too, see [use a YubiKey](yubikey.md). **Don't touch it unless you just started something that needs it.** Buy two and register both, so a lost key doesn't lock you out.
 
 ## The agent
 
