@@ -19,7 +19,7 @@ Prefer reading? Follow these in order:
 3. [Keys that need you](docs/keys.md)
 4. [Git habits](docs/git-safety.md), then [issues, boards and Actions](docs/github-history.md); [break it on purpose](docs/break-it.md) to see it work
 5. [Scan your network](docs/scan.md)
-6. [The foundations](docs/foundations.md), starting with [backups](docs/backups.md), with [secrets and Vault](docs/secrets.md)
+6. [The foundations](docs/foundations.md), including [backups](docs/backups.md) and [secrets and Vault](docs/secrets.md)
 
 ## Words used here
 
