@@ -28,7 +28,7 @@ winget install --id Python.Python.3.13
 
 ## 2. Claude Code extension
 
-In VS Code press `Ctrl+Shift+X`, search **Claude Code**, check the publisher is **Anthropic** (ID `anthropic.claude-code`), and install. It includes its own copy of Claude Code, so there is nothing else to install. You need a paid Claude plan or a Console account.
+In VS Code press `Ctrl+Shift+X`, search **Claude Code**, check the publisher is **Anthropic** (ID `anthropic.claude-code`), and install. It includes its own copy of Claude Code, so there is nothing else to install. **Paid:** you need a paid Claude plan or a Console account ([costs](costs.md)).
 
 ## 3. Get this repo
 

@@ -40,6 +40,7 @@ Optional extras, any time: [browser and app automation](docs/automation.md), [a 
 
 ## Before you begin
 
+- **Claude Code needs a paid Claude plan.** Most other tools here are free; see [what costs money](docs/costs.md).
 - **Your own network only.** Scan and change networks you own or run. Never a work, school, hotel or neighbor's network.
 - **Claude sends what it reads to Anthropic.** That includes a scan report if you ask Claude to look at it.
 - **Your scan stays on your machine.** `reports/` and `.setup/` are gitignored. Don't force-add them, above all in a public copy.

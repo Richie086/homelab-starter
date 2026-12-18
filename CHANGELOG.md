@@ -8,6 +8,7 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 - **Security:** pre-commit hooks are pinned to commit SHAs, here and in the template.
 
 ### Added
+- A costs page, and "Paid" labels where paid products are recommended.
 - "I got stuck here" issue template and an external link check in CI.
 - "Not tried yet" warnings on the YubiKey and when-it-breaks pages.
 - `/checkup` skill and `scripts/checkup.py`: new and missing devices since the previous scan.

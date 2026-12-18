@@ -12,7 +12,7 @@ less /tmp/netdata-kickstart.sh
 sh /tmp/netdata-kickstart.sh --release-channel stable --disable-telemetry
 ```
 
-You don't need a Netdata Cloud account. Don't pass a claim token unless you want your machines' data shown there.
+You don't need a Netdata Cloud account (free up to 5 machines, [paid beyond](costs.md)). Don't pass a claim token unless you want your machines' data shown there.
 
 ## Lock it down
 

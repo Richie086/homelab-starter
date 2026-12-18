@@ -1,6 +1,6 @@
 # Use a YubiKey (optional)
 
-Skip this if you don't have one; nothing else here needs it. If you do, it is one of the best security upgrades you can make: a sign-in tied to the real website can't be phished, and using the key needs your touch. Other FIDO2 keys mostly work the same way.
+Skip this if you don't have one; nothing else here needs it. If you do, it is one of the best security upgrades you can make: a sign-in tied to the real website can't be phished, and using the key needs your touch. Other FIDO2 keys mostly work the same way. **Paid hardware** ([costs](costs.md)).
 
 Menus change. If a screen doesn't match, follow the vendor's page linked in that section.
 
@@ -36,7 +36,7 @@ A **passkey** on the key signs you in without typing a password. As a **second s
 | GitHub | Settings, Password and authentication | separate from the SSH key above |
 | Google | [2-Step Verification](https://myaccount.google.com/signinoptions/two-step-verification); [help](https://support.google.com/accounts/answer/6103523); for passwordless, [create a passkey](https://myaccount.google.com/signinoptions/passkeys) | a new key may take up to 7 days to work |
 | Microsoft, personal | [Advanced security options](https://account.live.com/proofs/manage), add a way to sign in; [help](https://support.microsoft.com/en-us/accounts-billing/security/create-save-passkey) | turning on "passwordless account" removes the password |
-| Microsoft 365, work or school | [Security info](https://mysignins.microsoft.com/security-info), add a sign-in method; [help](https://support.microsoft.com/en-us/accounts-billing/work-school/set-up-a-security-key-as-your-verification-method) | your administrator must allow it |
+| Microsoft 365 (**paid**), work or school | [Security info](https://mysignins.microsoft.com/security-info), add a sign-in method; [help](https://support.microsoft.com/en-us/accounts-billing/work-school/set-up-a-security-key-as-your-verification-method) | your administrator must allow it |
 | Password manager | its security or two-step login settings | save its recovery code outside the manager |
 
 If you run the Microsoft 365 tenant yourself, turn on **Passkey (FIDO2)** under Authentication methods in the Entra admin center, and keep a separate emergency administrator.

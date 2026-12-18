@@ -4,7 +4,7 @@ Move up a level when the one you're on starts to hurt. Most people can stay at l
 
 ## Level 1: a password manager
 
-Every password and token goes in one (Bitwarden is one), with 2FA on. Nothing in text files, repos or chats. API tokens get the smallest scope and an expiry date.
+Every password and token goes in one (Bitwarden is one; its free plan includes the phone apps, [extras are paid](costs.md)), with 2FA on. Nothing in text files, repos or chats. API tokens get the smallest scope and an expiry date.
 
 ## Level 2: scripts fetch, files don't store
 

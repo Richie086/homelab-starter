@@ -12,6 +12,8 @@ Set a passphrase. Note that an SSH agent then remembers the unlocked key, and ev
 
 ## Better: a YubiKey (or other FIDO2 security key)
 
+**Paid hardware** ([costs](costs.md)).
+
 ```bash
 ssh-keygen -t ed25519-sk -O verify-required
 ```
