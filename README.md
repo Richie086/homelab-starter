@@ -19,7 +19,7 @@ Prefer reading? Follow these in order:
 3. [Keys that need you](docs/keys.md)
 4. [Git habits](docs/git-safety.md), then [issues, boards and Actions](docs/github-history.md); [break it on purpose](docs/break-it.md) to see it work
 5. [Scan your network](docs/scan.md)
-6. [The foundations](docs/foundations.md), with [secrets and Vault](docs/secrets.md)
+6. [The foundations](docs/foundations.md), starting with [backups](docs/backups.md), with [secrets and Vault](docs/secrets.md)
 
 ## Words used here
 
@@ -81,6 +81,7 @@ This repo uses no secrets and has no Vault paths. Don't add any.
 - [x] Keys, Git protection, AI review and secrets guidance
 - [x] `protect_repo.py --apply` run against a real repo
 - [x] Foundations menu (DNS, DHCP and more)
+- [ ] Backup guide's commands run end to end
 - [x] Break-on-purpose exercise (commit refusals tried; the push refusal not yet)
 - [ ] Walked through on a clean Linux machine
 - [ ] Walked through on a clean Mac

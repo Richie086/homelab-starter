@@ -1,0 +1,89 @@
+# Backups you have restored
+
+Set this up before DNS, DHCP or anything else you would miss. **A backup you have never restored is a guess.**
+
+This uses [restic](https://restic.net/): free, open source, encrypted, and the same on Linux, macOS and Windows.
+
+## What to save
+
+- Your server's settings (on Linux, `/etc`) and each service's data.
+- Your router's configuration export.
+- Files that exist only on one computer, including anything Git doesn't track.
+- Your password manager's **encrypted** export.
+
+Stop a service, or use its own export, before copying its database. A copy of a database in use may not open. For Proxmox VMs, use its built-in backup.
+
+## Where to put it
+
+Aim for three copies, on two kinds of storage, one of them outside your home. Start with an external drive, and unplug it afterwards: malware and mistakes can reach a drive that stays connected.
+
+## Install
+
+| System | Command |
+|---|---|
+| Ubuntu, Debian | `sudo apt install restic` |
+| macOS | `brew install restic` |
+| Windows | `winget install --id restic.restic` |
+
+## First backup
+
+Point restic at a folder on the drive. On Linux or macOS:
+
+```bash
+export RESTIC_REPOSITORY="<drive folder>/restic"
+```
+
+On Windows (PowerShell):
+
+```powershell
+$env:RESTIC_REPOSITORY = "<drive letter>:\restic"
+```
+
+Then, on any system:
+
+```bash
+restic init
+restic backup <folder to save>
+restic snapshots
+```
+
+`restic init` asks for a new password. **Put it in your password manager first.** Without it the backup cannot be read, by you or anyone. Type it at the prompt; don't put it in a script, a file in a repo, or the chat.
+
+To save files only an administrator can read, such as most of `/etc`, run restic with `sudo -E`.
+
+## Restore it now
+
+Restore into a new, empty folder, never over the original:
+
+```bash
+restic restore latest --target <new empty folder> --verify
+```
+
+restic recreates the full path inside that folder. Open a few files. On Linux or macOS you can compare everything:
+
+```bash
+diff -r <folder you saved> <new empty folder>/<full path of that folder>
+```
+
+No output means they match (files changed since the backup will show). Delete the restored copy afterwards: it isn't encrypted.
+
+**You're done when** you have opened restored files, and can get the password without the computer you backed up.
+
+## Keep it going
+
+Run this weekly, with a [reminder](alerts.md):
+
+```bash
+restic backup <folder to save>
+restic check --read-data-subset=10%
+```
+
+`check` reads part of the stored data to catch a failing drive. To remove old snapshots and free space:
+
+```bash
+restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune
+```
+
+Restore something every few months, and after any big change.
+
+Running it unattended means restic has to fetch the password itself. Use `--password-command` with your system's keychain or [Vault](secrets.md), not a plain password file.
