@@ -8,6 +8,7 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 - **Security:** pre-commit hooks are pinned to commit SHAs, here and in the template.
 
 ### Added
+- Guide to choosing a NAS, with snapshots, replication and an off-site copy.
 - A costs page, and "Paid" labels where paid products are recommended.
 - "I got stuck here" issue template and an external link check in CI.
 - "Not tried yet" warnings on the YubiKey and when-it-breaks pages.

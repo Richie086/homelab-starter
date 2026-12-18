@@ -14,7 +14,7 @@ The guide itself is free, and most tools in it are too. **One thing you must pay
 | What | Cost |
 |---|---|
 | [YubiKey or security key](https://www.yubico.com/store/) | **Paid hardware.** About $29 (Security Key) or $58 and up (YubiKey 5). Buy two |
-| Always-on box (mini PC, Raspberry Pi), external drive, [NAS](https://www.synology.com/) and its disks | **Paid hardware** |
+| Always-on box (mini PC, Raspberry Pi), external drive, [NAS](nas.md) and its disks | **Paid hardware** |
 | A domain name, for HTTPS certificates | **Paid**, yearly |
 | Microsoft 365 | **Paid** subscription |
 | [FL Studio](https://www.image-line.com/) | **Paid** |

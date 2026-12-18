@@ -36,7 +36,7 @@ Prefer reading? Follow these in order:
 | **DNS** | turns names into addresses; the server that does it is your resolver |
 | **DHCP** | hands each device its address |
 
-Optional extras, any time: [browser and app automation](docs/automation.md), [a YubiKey](docs/yubikey.md), [comfortable VS Code](docs/vscode-comfort.md), [sounds and reminders](docs/alerts.md), [Ansible](docs/ansible.md), [monitoring with Netdata](docs/monitoring.md) and [other AI assistants](docs/other-assistants.md).
+Optional extras, any time: [choosing a NAS](docs/nas.md), [browser and app automation](docs/automation.md), [a YubiKey](docs/yubikey.md), [comfortable VS Code](docs/vscode-comfort.md), [sounds and reminders](docs/alerts.md), [Ansible](docs/ansible.md), [monitoring with Netdata](docs/monitoring.md) and [other AI assistants](docs/other-assistants.md).
 
 ## Before you begin
 

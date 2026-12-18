@@ -17,6 +17,8 @@ Stop a service, or use its own export, before copying its database. A copy of a 
 
 Aim for three copies, on two kinds of storage, one of them outside your home. Start with an external drive (**paid**), and unplug it afterwards: malware and mistakes can reach a drive that stays connected.
 
+For a NAS to back up to, see [choosing a NAS](nas.md).
+
 ## Install
 
 | System | Command |
