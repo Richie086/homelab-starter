@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 ## [Unreleased]
 
 ### Added
+- "Not tried yet" warnings on the YubiKey and when-it-breaks pages.
 - `/checkup` skill and `scripts/checkup.py`: new and missing devices since the previous scan.
 - "When it breaks" page: DNS server down, DHCP rollback and a lost security key.
 - Guide to automating browsers and apps: Claude in Chrome, Playwright, computer use and MCP bridges.

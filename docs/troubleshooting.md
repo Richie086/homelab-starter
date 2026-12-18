@@ -1,5 +1,7 @@
 # When it breaks
 
+> **Not tried yet.** These recovery steps haven't been rehearsed. Check them against your own router and accounts before you need them.
+
 Read this **before** you change DNS or DHCP, and keep a copy you can open without a network: your clone has it. With DNS down you may not reach GitHub or Claude.
 
 ## Before you change anything
