@@ -60,7 +60,7 @@ def test_needs_two_scans(tmp_path):
         checkup.latest_pair(tmp_path)
 
 
-@pytest.mark.parametrize("content", ["not json", "5", '["x"]', '[{"mac": "x"}]'])
+@pytest.mark.parametrize("content", ["not json", "5", "{}", '""', '["x"]', '[{"mac": "x"}]'])
 def test_refuses_a_bad_report(tmp_path, content):
     report = tmp_path / "scan-20260101-000000.json"
     report.write_text(content, encoding="utf-8")
@@ -76,3 +76,29 @@ def test_output_strips_markup_from_device_names(tmp_path, monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "New devices: 1" in out
     assert not set("<>[`\x1b") & set(out)
+
+
+def test_a_stranger_on_an_old_address_is_reported():
+    old, new = [host(23, hostname="printer")], [host(23, hostname="stranger")]
+    assert checkup.compare(old, new) == (new, old)
+
+
+def test_shared_mac_reports_the_right_address():
+    added, missing = checkup.compare([host(50, A)], [host(20, A), host(50, A)])
+    assert (added, missing) == ([host(20, A)], [])
+
+
+def test_another_subnet_can_be_named(tmp_path):
+    save(tmp_path, "20260101-000000", [host(10)])
+    save(tmp_path, "20260102-000000", [host(10)])
+    save(tmp_path, "20260103-000000", [host(10)], net="10.0.0.0/24")
+    with pytest.raises(checkup.CheckupError):
+        checkup.latest_pair(tmp_path)
+    older, newer, _ = checkup.latest_pair(tmp_path, "192.168.1.0/24")
+    assert (older.stem, newer.stem) == ("scan-20260101-000000", "scan-20260102-000000")
+
+
+def test_main_fails_without_reports(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(checkup, "REPORTS", tmp_path)
+    assert checkup.main([]) == 1
+    assert "need two" in capsys.readouterr().err

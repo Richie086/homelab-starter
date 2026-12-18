@@ -37,54 +37,63 @@ def subnet_of(report: Path) -> str:
 def load(report: Path) -> list[dict]:
     try:
         hosts = json.loads(report.read_text(encoding="utf-8"))
-        if not all(isinstance(h, dict) and isinstance(h.get("ip"), str) for h in hosts):
+        if not isinstance(hosts, list) or not all(
+            isinstance(h, dict) and isinstance(h.get("ip"), str) for h in hosts
+        ):
             raise ValueError
     except (OSError, ValueError, TypeError) as exc:
         raise CheckupError(f"{report.name} is not a readable scan report") from exc
     return hosts
 
 
-def latest_pair(folder: Path) -> tuple[Path, Path, str]:
-    """The newest report and the one before it that covers the same subnet."""
+def latest_pair(folder: Path, wanted: str = "") -> tuple[Path, Path, str]:
+    """The two newest reports of a subnet: the given one, else the newest report's."""
     reports = sorted(
         (p for p in folder.glob("scan-*.json") if re.fullmatch(r"scan-\d{8}-\d{6}", p.stem)),
         reverse=True,
     )
-    if reports:
-        net = subnet_of(reports[0])
-        for older in reports[1:]:
-            if net and subnet_of(older) == net:
-                return older, reports[0], net
-    raise CheckupError("need two scans of the same subnet; run scan.py again")
+    net = wanted or (subnet_of(reports[0]) if reports else "")
+    same = [p for p in reports if net and subnet_of(p) == net]
+    if len(same) < 2:
+        raise CheckupError(
+            f"found {len(same)} scan(s) of {clean(net) or 'a known subnet'}; need two. "
+            "Run scan.py again, or name another subnet"
+        )
+    return same[1], same[0], net
 
 
 def compare(old: list[dict], new: list[dict]) -> tuple[list[dict], list[dict]]:
     """Return (new devices, missing devices).
 
     A device is the same if its MAC address matches. The IP address is used
-    only when one of the two scans has no MAC for it.
+    only when one of the two scans has no MAC for it and the names don't differ.
     """
 
-    def mac(host: dict) -> str:
-        return str(host.get("mac") or "").lower()
+    def value(host: dict, key: str) -> str:
+        return str(host.get(key) or "").lower()
 
-    missing = list(old)
-    unmatched = []
-    for host in new:
-        same = next((o for o in missing if mac(host) and mac(o) == mac(host)), None)
-        if same:
-            missing.remove(same)
-        else:
-            unmatched.append(host)
-    added = []
-    for host in unmatched:
-        same = next(
-            (o for o in missing if o["ip"] == host["ip"] and not (mac(o) and mac(host))), None
+    def same_mac(a: dict, b: dict) -> bool:
+        return bool(value(a, "mac")) and value(a, "mac") == value(b, "mac")
+
+    def same_mac_and_ip(a: dict, b: dict) -> bool:
+        return same_mac(a, b) and a["ip"] == b["ip"]
+
+    def same_address(a: dict, b: dict) -> bool:
+        names = value(a, "hostname"), value(b, "hostname")
+        return (
+            a["ip"] == b["ip"]
+            and not (value(a, "mac") and value(b, "mac"))
+            and (not all(names) or names[0] == names[1])
         )
-        if same:
-            missing.remove(same)
-        else:
-            added.append(host)
+
+    missing, added = list(old), list(new)
+    # Surest match first, so a repeater sharing one MAC can't take another's place.
+    for matches in (same_mac_and_ip, same_mac, same_address):
+        for host in list(added):
+            found = next((o for o in missing if matches(o, host)), None)
+            if found:
+                missing.remove(found)
+                added.remove(host)
     return added, missing
 
 
@@ -95,9 +104,13 @@ def describe(host: dict) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.parse_args(argv)
+    ap.add_argument("subnet", nargs="?", default="", help="default: the newest scan's subnet")
+    args = ap.parse_args(argv)
+    # Device names may not fit the console's encoding, above all on Windows.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")
     try:
-        older, newer, net = latest_pair(REPORTS)
+        older, newer, net = latest_pair(REPORTS, args.subnet)
         old, new = load(older), load(newer)
     except CheckupError as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -108,8 +121,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{title} devices: {len(hosts)}")
         for host in hosts:
             print(describe(host))
-    if not all(h.get("mac") for h in old + new):
-        print("Some devices have no MAC address, so an address change can look like a new device.")
+    # The scanning computer never has a MAC in its own scan, so one is normal.
+    if any(sum(not h.get("mac") for h in scan) > 1 for scan in (old, new)):
+        print(
+            "Some devices have no MAC address. A device that changed address can look new, "
+            "and a new one that took an old address can be missed."
+        )
     return 0
 
 
