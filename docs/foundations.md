@@ -1,6 +1,6 @@
 # The foundations
 
-Pick one, finish it, then pick the next.
+Pick one, finish it, then pick the next. Before DNS or DHCP, read [when it breaks](troubleshooting.md).
 
 ## Suggested order
 
