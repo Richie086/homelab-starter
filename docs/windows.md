@@ -58,7 +58,8 @@ Click the Claude icon at the top right of the editor and sign in. Follow [workin
 | Find your subnet | `ipconfig`: an "IPv4 Address" of `192.168.1.23` with mask `255.255.255.0` means `192.168.1.0/24` |
 | Scan | `py scripts\scan.py 192.168.1.0/24` |
 | Scan with MAC addresses | open PowerShell **as Administrator**, `cd` to the repo, run the same command. There is no `--sudo` |
-| Get a new address from the router | `ipconfig /release`, then `ipconfig /renew`; clear DNS answers with `ipconfig /flushdns` |
+| Get a new address from the router | `ipconfig /release`, then `ipconfig /renew` (as Administrator if refused); clear DNS answers with `ipconfig /flushdns` |
+| Set a fixed address | Settings, Network & internet, your connection, **IP assignment**, Edit, **Manual**; **Automatic (DHCP)** to undo |
 
 - Where other pages say `python3`, use `py`.
 - Windows Firewall or antivirus may ask about Nmap. Allow it for private networks only.
