@@ -46,7 +46,7 @@ Optional extras, any time: [browser and app automation](docs/automation.md), [a 
 - **The guardrails are not a sandbox.** [`.claude/settings.json`](.claude/settings.json) blocks some commands by prefix. Use Manual mode and read each permission prompt.
 - **Don't open a stranger's repo in Claude blind.** `CLAUDE.md` and `.claude/` steer the AI. Read them first.
 
-The scripts' tests run on Linux, macOS and Windows in CI. The install steps have not been walked through on a clean machine; please open an issue where they're wrong.
+The scripts' tests run on Linux, macOS and Windows in CI. The install steps have not been walked through on a clean machine; please open an issue with the **I got stuck here** template where they're wrong.
 
 ## What's here
 

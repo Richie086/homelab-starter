@@ -1,0 +1,36 @@
+name: I got stuck here
+description: A step didn't work, or you couldn't tell what to do
+title: "Stuck: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Never paste passwords, codes or keys. Leave out your real addresses, device names, user name and anything from a network scan.
+  - type: input
+    id: page
+    attributes:
+      label: Which page and step?
+      placeholder: docs/linux.md, step 2
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Your system
+      options: [Linux, macOS, Windows, WSL]
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What did you expect, and what happened?
+      description: Remove personal details from any error message.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you submit
+      options:
+        - label: I removed secrets and details about my network
+          required: true
