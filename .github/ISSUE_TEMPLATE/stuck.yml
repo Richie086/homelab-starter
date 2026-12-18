@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **This issue is public.** Never paste passwords, codes or keys. Leave out your real addresses, device names, user name and anything from a network scan.
+        **This issue is public.** Never paste passwords, codes or keys. Leave out IP addresses (including your public one), MAC addresses, serial numbers, Wi-Fi and device names, your user name (also in a terminal prompt like `name@computer`) and anything from a network scan. Check screenshots for all of these, or paste text instead.
   - type: input
     id: page
     attributes:

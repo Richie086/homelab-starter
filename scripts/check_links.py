@@ -7,6 +7,7 @@ listed as unchecked.
 
 from __future__ import annotations
 
+import http.client
 import re
 import socket
 import sys
@@ -17,7 +18,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-LINK = re.compile(r"""(?:\]\(|<)(https://[^\s)>"'`]+)""")
+# One level of brackets is part of the address, as in .../A_(b).
+LINK = re.compile(r"""(?:\]\(|<)(https://(?:[^\s()>"'`]|\([^\s()>"'`]*\))+)""")
 PLACEHOLDER_HOSTS = ("example.com", "example.org", "localhost")
 GONE = (404, 410)
 
@@ -26,7 +28,12 @@ def links(text: str) -> set[str]:
     """Markdown and <autolink> URLs, without placeholders."""
     found = set()
     for url in LINK.findall(text):
-        host = urlsplit(url).hostname or ""
+        if "<" in url:  # a <placeholder> for the reader to fill in
+            continue
+        try:
+            host = urlsplit(url).hostname or ""
+        except ValueError:
+            host = url  # malformed: keep it, so it is reported
         if host and not any(host == h or host.endswith("." + h) for h in PLACEHOLDER_HOSTS):
             found.add(url.split("#")[0])
     return found
@@ -41,8 +48,10 @@ def check(url: str) -> str:
     except urllib.error.HTTPError as exc:
         return "broken" if exc.code in GONE else "unchecked"
     except urllib.error.URLError as exc:
-        return "broken" if isinstance(exc.reason, socket.gaierror) else "unchecked"
-    except (OSError, ValueError):
+        # Only "no such name" counts; a resolver hiccup doesn't.
+        missing = isinstance(exc.reason, socket.gaierror) and exc.reason.errno == socket.EAI_NONAME
+        return "broken" if missing else "unchecked"
+    except (OSError, ValueError, http.client.HTTPException):
         return "unchecked"
 
 

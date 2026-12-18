@@ -1,3 +1,4 @@
+import http.client
 import importlib.util
 import socket
 import urllib.error
@@ -20,6 +21,11 @@ def test_finds_links_and_skips_placeholders():
     assert check_links.links(text) == {"https://docs.github.com/x", "https://brew.sh"}
 
 
+def test_brackets_placeholders_and_malformed_links():
+    text = "[a](https://w.test/A_(b)) [b](https://github.com/<you>/r) <https://[x>"
+    assert check_links.links(text) == {"https://w.test/A_(b)", "https://[x"}
+
+
 def http_error(code):
     return urllib.error.HTTPError("https://x", code, "", None, None)
 
@@ -31,7 +37,9 @@ def http_error(code):
         (http_error(410), "broken"),
         (http_error(403), "unchecked"),
         (http_error(503), "unchecked"),
-        (urllib.error.URLError(socket.gaierror()), "broken"),
+        (urllib.error.URLError(socket.gaierror(socket.EAI_NONAME, "")), "broken"),
+        (urllib.error.URLError(socket.gaierror(socket.EAI_AGAIN, "")), "unchecked"),
+        (http.client.BadStatusLine("x"), "unchecked"),
         (urllib.error.URLError("refused"), "unchecked"),
         (TimeoutError(), "unchecked"),
     ],

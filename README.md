@@ -70,6 +70,8 @@ uv run pytest -q
 pre-commit install   # gitleaks, no commits on main
 ```
 
+The hooks are pinned to commits, and Dependabot doesn't update them here. Now and then run `pre-commit autoupdate --freeze` on a branch.
+
 ## Secrets
 
 This repo uses no secrets and has no Vault paths. Don't add any.
