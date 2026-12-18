@@ -26,7 +26,7 @@ git config --global user.email "<id+you>@users.noreply.github.com"
 
 ## 3. Claude Code extension
 
-In VS Code press `Cmd+Shift+X`, search **Claude Code**, check the publisher is **Anthropic** (ID `anthropic.claude-code`), and install. It includes its own copy of Claude Code. You need a paid Claude plan or a Console account.
+In VS Code press `Cmd+Shift+X`, search **Claude Code**, check the publisher is **Anthropic** (ID `anthropic.claude-code`), and install. It includes its own copy of Claude Code. **Paid:** you need a paid Claude plan or a Console account ([costs](costs.md)).
 
 ## 4. Get this repo
 

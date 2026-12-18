@@ -56,7 +56,7 @@ Think of asking *"add a filter after the oscillator and open it slowly"* and wat
 | App | Project | How it connects |
 |---|---|---|
 | [VCV Rack](https://vcvrack.com/) (Linux, macOS, Windows) | [vcv-rack-plugin](https://github.com/Neural-Harmonics/vcv-rack-plugin) (MIT) | a module that runs an MCP server on your computer |
-| FL Studio (macOS, Windows) | [fl-studio-mcp](https://github.com/karl-andres/fl-studio-mcp) (MIT) | a script inside FL Studio, linked by virtual MIDI |
+| FL Studio (**paid**; macOS, Windows) | [fl-studio-mcp](https://github.com/karl-andres/fl-studio-mcp) (MIT) | a script inside FL Studio, linked by virtual MIDI |
 
 For something simpler and built in, VCV Rack's [MIDI-Map](https://library.vcvrack.com/Core/MIDI-Map) module lets MIDI messages turn knobs you've assigned.
 

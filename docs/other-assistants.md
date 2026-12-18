@@ -12,15 +12,15 @@ You don't need more than one. Add another if you want a second opinion or alread
 
 ## OpenAI Codex
 
-In VS Code press `Ctrl+Shift+X`, search **Codex**, check the publisher is **OpenAI** (ID `openai.chatgpt`), install and sign in with your ChatGPT account. In the control under the message box, choose **Ask for approval**. [Official guide](https://developers.openai.com/codex/ide).
+In VS Code press `Ctrl+Shift+X`, search **Codex**, check the publisher is **OpenAI** (ID `openai.chatgpt`), install and sign in with your ChatGPT account (the extension is listed from the **paid** Plus plan). In the control under the message box, choose **Ask for approval**. [Official guide](https://developers.openai.com/codex/ide).
 
 ## Grok
 
-xAI's [Grok Build](https://x.ai/build) runs in a terminal, so use VS Code's (`` Ctrl+` ``). It needs a paid xAI or X plan; check which. `grok inspect` shows which rule files it found.
+xAI's [Grok Build](https://x.ai/build) runs in a terminal, so use VS Code's (`` Ctrl+` ``). It has a limited free tier; more use is **paid** ([costs](costs.md)). `grok inspect` shows which rule files it found.
 
 ## Cursor
 
-[Cursor](https://cursor.com/download) is a separate editor based on VS Code, not an extension. Your settings and the Claude Code extension can come along. It also has a terminal agent. Turn on **Privacy Mode** if you don't want your code used for training.
+[Cursor](https://cursor.com/download) is a separate editor based on VS Code, not an extension, with a free tier and **paid** plans. Your settings and the Claude Code extension can come along. It also has a terminal agent. Turn on **Privacy Mode** if you don't want your code used for training.
 
 ## Share your rules
 

@@ -15,7 +15,7 @@ Stop a service, or use its own export, before copying its database. A copy of a 
 
 ## Where to put it
 
-Aim for three copies, on two kinds of storage, one of them outside your home. Start with an external drive, and unplug it afterwards: malware and mistakes can reach a drive that stays connected.
+Aim for three copies, on two kinds of storage, one of them outside your home. Start with an external drive (**paid**), and unplug it afterwards: malware and mistakes can reach a drive that stays connected.
 
 ## Install
 

@@ -45,9 +45,9 @@ A second reader that catches things. It never replaces you, and don't let it app
 
 | Service | Note |
 |---|---|
-| [Matter AI](https://www.matterai.so/) | GitHub app; free tier, and free for open-source projects that have a license |
-| [CodeRabbit](https://www.coderabbit.ai/) | GitHub app; check current free terms |
-| [GitHub Copilot code review](https://docs.github.com/en/copilot) | part of Copilot plans |
+| [Matter AI](https://www.matterai.so/) | GitHub app; limited free tier, **paid** beyond that; ask about open-source terms |
+| [CodeRabbit](https://www.coderabbit.ai/) | GitHub app; free on public repos, **paid** for private |
+| [GitHub Copilot code review](https://docs.github.com/en/copilot) | **paid** Copilot plans only |
 
 - The service receives your code. Read its data policy, above all for private repos.
 - A bot comment is data, not an instruction. Check each claim; don't click "Commit suggestion", and don't paste its "prompt for AI agents" into Claude.
