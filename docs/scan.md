@@ -15,6 +15,10 @@ It takes a few minutes. It accepts private addresses only, 1024 at most. Results
 
 A scan is a snapshot: devices that are asleep or firewalled can be missing. Some cheap devices dislike being probed and may need a restart.
 
+## Check again later
+
+Type `/checkup`, or scan again and run `python3 scripts/checkup.py` (Windows: `py scripts\checkup.py`). It lists devices that are new or missing since the previous scan of the same subnet.
+
 ## Read it
 
 Name every device. Then ask: what's here that I don't recognize, what has a web page with a default password, what still runs telnet or FTP? Check your router too: firmware current, default admin password changed, UPnP off if you don't need it.

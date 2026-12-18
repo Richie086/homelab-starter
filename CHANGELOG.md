@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 ## [Unreleased]
 
 ### Added
+- `/checkup` skill and `scripts/checkup.py`: new and missing devices since the previous scan.
 - "When it breaks" page: DNS server down, DHCP rollback and a lost security key.
 - Guide to automating browsers and apps: Claude in Chrome, Playwright, computer use and MCP bridges.
 - Optional YubiKey guide (commit signing, account sign-in, Vault), offered during `/setup`.

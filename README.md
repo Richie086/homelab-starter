@@ -58,6 +58,7 @@ The scripts' tests run on Linux, macOS and Windows in CI. The install steps have
 | `scripts/doctor.py` | checks your setup and says what to fix |
 | `scripts/protect_repo.py` | require pull requests and turn off auto-merge on a repo |
 | `scripts/chime.py` | a chime for Claude hooks and timed reminders |
+| `scripts/checkup.py`, `/checkup` | new and missing devices since the last scan |
 | `scripts/scan.py` | network inventory; needs Python 3.10+ and nmap |
 
 ## Development
@@ -85,6 +86,7 @@ This repo uses no secrets and has no Vault paths. Don't add any.
 - [ ] YubiKey guide's steps tried on each system and service
 - [ ] Automation guide's steps tried
 - [ ] Recovery steps in "when it breaks" rehearsed
+- [ ] `/checkup` tried against real scans
 - [x] Break-on-purpose exercise (commit refusals tried; the push refusal not yet)
 - [ ] Walked through on a clean Linux machine
 - [ ] Walked through on a clean Mac
