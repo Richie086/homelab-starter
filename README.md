@@ -16,7 +16,7 @@ Prefer reading? Follow these in order:
 
 1. [Working with Claude](docs/working-with-claude.md) and [where to keep your repositories](docs/folders.md)
 2. [Your rules](docs/your-rules.md)
-3. [Keys that need you](docs/keys.md)
+3. [Keys that need you](docs/keys.md); have a security key? [Use it everywhere](docs/yubikey.md) (optional)
 4. [Git habits](docs/git-safety.md), then [issues, boards and Actions](docs/github-history.md); [break it on purpose](docs/break-it.md) to see it work
 5. [Scan your network](docs/scan.md)
 6. [The foundations](docs/foundations.md), including [backups](docs/backups.md) and [secrets and Vault](docs/secrets.md)
@@ -36,7 +36,7 @@ Prefer reading? Follow these in order:
 | **DNS** | turns names into addresses; the server that does it is your resolver |
 | **DHCP** | hands each device its address |
 
-Optional extras, any time: [comfortable VS Code](docs/vscode-comfort.md), [sounds and reminders](docs/alerts.md), [Ansible](docs/ansible.md), [monitoring with Netdata](docs/monitoring.md) and [other AI assistants](docs/other-assistants.md).
+Optional extras, any time: [a YubiKey](docs/yubikey.md), [comfortable VS Code](docs/vscode-comfort.md), [sounds and reminders](docs/alerts.md), [Ansible](docs/ansible.md), [monitoring with Netdata](docs/monitoring.md) and [other AI assistants](docs/other-assistants.md).
 
 ## Before you begin
 
@@ -82,6 +82,7 @@ This repo uses no secrets and has no Vault paths. Don't add any.
 - [x] `protect_repo.py --apply` run against a real repo
 - [x] Foundations menu (DNS, DHCP and more)
 - [ ] Backup guide's commands run end to end
+- [ ] YubiKey guide's steps tried on each system and service
 - [x] Break-on-purpose exercise (commit refusals tried; the push refusal not yet)
 - [ ] Walked through on a clean Linux machine
 - [ ] Walked through on a clean Mac

@@ -63,3 +63,4 @@ Click the Claude icon at the top right of the editor and sign in. Follow [workin
 - Windows Firewall or antivirus may ask about Nmap. Allow it for private networks only.
 - Report files are protected by your user folder's permissions, not by the file mode the script sets. Don't put the repo in a shared folder.
 - PowerShell saves a command history. Never type a password into a command.
+- **Signing with a security key?** Git for Windows brings its own SSH. If signing fails, point it at Windows' copy: `git config --global gpg.ssh.program "C:/Windows/System32/OpenSSH/ssh-keygen.exe"` (not tried here).
