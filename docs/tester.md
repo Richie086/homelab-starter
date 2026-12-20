@@ -24,6 +24,8 @@ Keep notes as you go, outside this folder. Short is fine:
 - anything you skipped, and why
 - how far you got, and roughly how long it took
 
+If a step failed, add the output of `python3 scripts/doctor.py --report` (Windows: `py scripts\doctor.py --report`). Read it before you send it.
+
 ## Send it back
 
 Give your notes to the person who asked you. "I finished and nothing went wrong" is worth sending too.

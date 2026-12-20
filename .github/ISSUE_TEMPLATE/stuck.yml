@@ -27,6 +27,12 @@ body:
       description: Remove personal details from any error message.
     validations:
       required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Setup report (optional)
+      description: "In the repo folder run `python3 scripts/doctor.py --report` (Windows: `py`) and paste the output. Read it before you submit."
+      render: text
   - type: checkboxes
     id: safe
     attributes:

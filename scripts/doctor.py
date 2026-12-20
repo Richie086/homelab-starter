@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import platform
 import re
 import shutil
 import subprocess
@@ -74,7 +75,7 @@ def check_git() -> list[tuple[str, str, str]]:
 def check_manual_mode(settings: Path) -> list[tuple[str, str, str]]:
     try:
         text = settings.read_text(encoding="utf-8")
-    except OSError:
+    except (OSError, UnicodeDecodeError):
         text = ""
     live = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("//"))
     manual = re.search(r'"claudeCode\.initialPermissionMode"\s*:\s*"default"', live)
@@ -96,18 +97,77 @@ def check_repo(repo: str) -> list[tuple[str, str, str]]:
     ]
 
 
+def version_of(tool: str) -> str:
+    """Only the version number: the rest of a tool's output can name paths or accounts."""
+    path = shutil.which(tool)
+    if not path:
+        return "not found"
+    code, out = run([path, "--version"])
+    found = re.search(r"\d+(?:\.\d+)+", out)
+    return found.group() if code == 0 and found else "unknown"
+
+
+def system_name() -> str:
+    if os.name == "nt":
+        return f"Windows {platform.release()}"
+    if sys.platform == "darwin":
+        return f"macOS {platform.mac_ver()[0]}"
+    try:
+        info = platform.freedesktop_os_release()
+    except (AttributeError, OSError):
+        info = {}
+    words = [info.get("ID", ""), info.get("VERSION_ID", "")]
+    name = " ".join(w for w in words if re.fullmatch(r"[\w.-]{1,30}", w)) or "Linux"
+    return name + (" (WSL)" if "microsoft" in platform.release().lower() else "")
+
+
+def claude_extension() -> str:
+    path = shutil.which("code")
+    if not path:
+        return "unknown"
+    out = run([path, "--list-extensions", "--show-versions"])[1]
+    found = re.search(r"^anthropic\.claude-code@(\d+(?:\.\d+)+)", out, re.MULTILINE)
+    return found.group(1) if found else "not found"
+
+
+def report(results: list[tuple[str, str, str]], repo: str | None) -> str:
+    """Text that is safe to paste into a public issue."""
+    lines = [f"system: {system_name()}"]
+    lines += [f"{tool}: {version_of(tool)}" for tool in ("git", "gh", "nmap", "pre-commit", "code")]
+    lines.append(f"Claude Code extension: {claude_extension()}")
+    for state, name, _ in results:
+        lines.append(f"{state:4}  {name.replace(repo, 'your repo') if repo else name}")
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--repo", help="owner/name: also check that repo's protection")
+    ap.add_argument("--report", action="store_true", help="output to paste into a public issue")
     args = ap.parse_args(argv)
     if args.repo and not REPO.fullmatch(args.repo):
-        print(f"error: expected owner/name, got {args.repo!r}", file=sys.stderr)
+        got = "" if args.report else f", got {args.repo!r}"
+        print(f"error: expected owner/name{got}", file=sys.stderr)
         return 2
+    try:
+        return check(args)
+    except Exception as err:
+        if not args.report:
+            raise
+        # A traceback would put the user's home folder into the pasted text.
+        print(f"doctor failed: {type(err).__name__}")
+        return 1
+
+
+def check(args: argparse.Namespace) -> int:
     results = check_tools() + check_git() + check_manual_mode(vscode_settings())
     if args.repo:
         results += check_repo(args.repo)
-    for state, name, fix in results:
-        print(f"{state:4}  {name}" + ("" if state == OK else f"  ->  {fix}"))
+    if args.report:
+        print(report(results, args.repo))
+    else:
+        for state, name, fix in results:
+            print(f"{state:4}  {name}" + ("" if state == OK else f"  ->  {fix}"))
     return 1 if any(state == FAIL for state, _, _ in results) else 0
 
 
