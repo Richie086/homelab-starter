@@ -53,3 +53,10 @@ def test_relative_links_resolve():
 def test_reports_are_ignored():
     for path in ("reports/scan.md", ".setup/progress.md"):
         subprocess.run(["git", "check-ignore", "-q", path], cwd=ROOT, check=True)
+
+
+def test_every_quiz_question_has_an_answer():
+    quiz = read(ROOT / "docs/quiz.md")
+    questions = re.findall(r"^\*\*\d+\. .+\*\*$", quiz, re.MULTILINE)
+    answers = re.findall(r"<summary>Answer</summary>\n\n\S.*\n\n</details>", quiz)
+    assert questions and len(questions) == len(answers)

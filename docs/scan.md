@@ -11,7 +11,7 @@ Only a network you own or run. Find your subnet on your system's page: [Linux](l
 | Windows | `py scripts\scan.py 192.168.1.0/24` |
 | Windows, with MAC addresses | the same, in an Administrator terminal |
 
-It takes a few minutes. It accepts private addresses only, 1024 at most. Results go to `reports/` as Markdown and JSON.
+It takes a few minutes. It accepts private addresses only, 1024 at most. Results go to `reports/` as Markdown and JSON. They describe your home network, as does `.setup/`: both are gitignored, so never force-add or share them.
 
 A scan is a snapshot: devices that are asleep or firewalled can be missing. Some cheap devices dislike being probed and may need a restart.
 
