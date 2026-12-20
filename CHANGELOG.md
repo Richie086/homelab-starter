@@ -9,6 +9,7 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 
 ### Added
 - A half-page script for first testers: what to do, note down and send back.
+- `doctor.py --report`: setup state to paste into a stuck issue, without names or paths.
 - Guide to choosing a NAS, with snapshots, replication and an off-site copy.
 - A costs page, and "Paid" labels where paid products are recommended.
 - "I got stuck here" issue template and an external link check in CI.
