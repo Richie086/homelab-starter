@@ -38,7 +38,7 @@ Prefer reading? Follow these in order:
 | **DNS** | turns names into addresses; the server that does it is your resolver |
 | **DHCP** | hands each device its address |
 
-Optional extras, any time: [choosing a NAS](docs/nas.md), [browser and app automation](docs/automation.md), [a YubiKey](docs/yubikey.md), [comfortable VS Code](docs/vscode-comfort.md), [sounds and reminders](docs/alerts.md), [Ansible](docs/ansible.md), [monitoring with Netdata](docs/monitoring.md) and [other AI assistants](docs/other-assistants.md).
+Optional extras, any time: [check yourself](docs/quiz.md) or `/quiz`, [choosing a NAS](docs/nas.md), [browser and app automation](docs/automation.md), [a YubiKey](docs/yubikey.md), [comfortable VS Code](docs/vscode-comfort.md), [sounds and reminders](docs/alerts.md), [Ansible](docs/ansible.md), [monitoring with Netdata](docs/monitoring.md) and [other AI assistants](docs/other-assistants.md).
 
 ## Before you begin
 
@@ -57,6 +57,7 @@ The scripts' tests run on Linux, macOS and Windows in CI. The install steps have
 |---|---|
 | `docs/linux.md`, `docs/macos.md`, `docs/windows.md` | install and first run, per system |
 | `.claude/skills/setup/` | the guided `/setup` flow |
+| `docs/quiz.md`, `/quiz` | knowledge checks |
 | `templates/` | rules, `/feature` skill, hooks and settings to copy |
 | `scripts/doctor.py` | checks your setup and says what to fix |
 | `scripts/protect_repo.py` | require pull requests and turn off auto-merge on a repo |
@@ -93,6 +94,7 @@ This repo uses no secrets and has no Vault paths. Don't add any.
 - [ ] Recovery steps in "when it breaks" rehearsed
 - [ ] `/checkup` tried against real scans
 - [x] Break-on-purpose exercise (commit refusals tried; the push refusal not yet)
+- [x] Knowledge checks (`/quiz` not tried by a learner yet)
 - [ ] Walked through on a clean Linux machine
 - [ ] Walked through on a clean Mac
 - [ ] Walked through on a clean Windows machine
