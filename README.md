@@ -12,6 +12,8 @@ Pick your system and follow its page to the end. It finishes with Claude open in
 
 Then type **`/setup`**. Claude takes you through the rest, one step at a time.
 
+Asked to try this out? Read [the tester page](docs/tester.md) first.
+
 Prefer reading? Follow these in order:
 
 1. [Working with Claude](docs/working-with-claude.md) and [where to keep your repositories](docs/folders.md)
