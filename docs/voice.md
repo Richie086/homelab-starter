@@ -1,6 +1,6 @@
 # Talk to Claude, and hear it back (optional)
 
-> **Not tried yet.** This page follows the official documentation; nobody has tested these steps with this guide. Try them on a throwaway question first.
+> **Partly tried.** Dictation with the microphone button worked on Ubuntu. Not tried yet: the `Ctrl+D` shortcut, macOS, Windows, hearing replies and the terminal version. Those follow the official documentation. Try them on a throwaway question first.
 
 You can speak your prompts instead of typing them. Hearing Claude's replies read aloud takes more work, see [Hear the replies](#hear-the-replies).
 
@@ -14,7 +14,7 @@ You can speak your prompts instead of typing them. Hearing Claude's replies read
 ## Turn on dictation in VS Code
 
 1. Open the Claude panel and sign in ([working with Claude](working-with-claude.md)).
-2. Click in the prompt box and press `Ctrl+D` (`Cmd+D` on a Mac). The same keys stop it. If the prompt box also shows a **microphone** button, that works too.
+2. Click the **microphone** button in the prompt box. Click it again to stop. The documentation also lists `Ctrl+D` (`Cmd+D` on a Mac) while the panel is focused; that is untried.
 3. Allow the microphone if your system asks. [Your system's page](#microphone-on-your-system) says where to check.
 4. Speak. Your words appear in the prompt box.
 5. **Read them, fix any mistake, then press `Enter` yourself.**
