@@ -1,0 +1,111 @@
+---
+# Baseline a freshly installed Ubuntu or Debian machine. See docs/ansible.md.
+- name: Baseline a new machine
+  hosts: new
+  become: true
+  tasks:
+    - name: Refuse other systems
+      ansible.builtin.assert:
+        that: ansible_facts['os_family'] == 'Debian'
+        fail_msg: This playbook is only for Ubuntu and Debian.
+
+    - name: Check that the firewall will not shut you out
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - >-
+            import ipaddress, os, sys;
+            client = ipaddress.ip_address(os.environ["SSH_CLIENT"].split()[0]);
+            sys.exit(client not in ipaddress.ip_network(sys.argv[1]))
+          - "{{ baseline_lan }}"
+      become: false
+      register: baseline_guard
+      failed_when: false
+      changed_when: false
+      check_mode: false
+
+    - name: Stop if your computer is outside baseline_lan
+      ansible.builtin.assert:
+        that: baseline_guard.rc == 0
+        fail_msg: >-
+          Your computer is not in baseline_lan ({{ baseline_lan }}), so the firewall
+          would shut you out. Nothing was changed. Fix baseline_lan in your inventory.
+
+    - name: Add your public key to your user
+      ansible.posix.authorized_key:
+        user: "{{ ansible_user }}"
+        key: "{{ lookup('ansible.builtin.file', baseline_ssh_public_key) }}"
+
+    - name: Install the packages
+      ansible.builtin.apt:
+        name: [openssh-server, ufw, unattended-upgrades]
+        update_cache: true
+        cache_valid_time: 3600
+
+    # Named 00- because sshd keeps the first value it reads.
+    - name: Allow only key logins, and no root
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/00-baseline.conf
+        content: |
+          PasswordAuthentication no
+          KbdInteractiveAuthentication no
+          PermitRootLogin no
+        mode: "0644"
+        validate: /usr/sbin/sshd -t -f %s
+      notify: Reload SSH
+
+    - name: Allow SSH from your network
+      community.general.ufw:
+        rule: allow
+        port: "22"
+        proto: tcp
+        from_ip: "{{ baseline_lan }}"
+
+    - name: Block other incoming connections
+      community.general.ufw:
+        state: enabled
+        direction: incoming
+        default: deny
+
+    - name: Install security updates automatically
+      ansible.builtin.copy:
+        dest: /etc/apt/apt.conf.d/20auto-upgrades
+        content: |
+          APT::Periodic::Update-Package-Lists "1";
+          APT::Periodic::Unattended-Upgrade "1";
+        mode: "0644"
+
+    - name: Set the timezone
+      community.general.timezone:
+        name: "{{ baseline_timezone }}"
+
+    - name: Apply the SSH change now
+      ansible.builtin.meta: flush_handlers
+
+    - name: Read the settings SSH is really using
+      ansible.builtin.command: /usr/sbin/sshd -T
+      register: baseline_sshd
+      changed_when: false
+      when: not ansible_check_mode
+
+    - name: Check them
+      ansible.builtin.assert:
+        that:
+          - "'passwordauthentication no' in baseline_sshd.stdout_lines"
+          - "'kbdinteractiveauthentication no' in baseline_sshd.stdout_lines"
+          - "'permitrootlogin no' in baseline_sshd.stdout_lines"
+        fail_msg: Another SSH setting overrides this one. Look in /etc/ssh.
+      when: not ansible_check_mode
+
+    - name: Close the current connection
+      ansible.builtin.meta: reset_connection
+
+    - name: Prove that a new login still works
+      ansible.builtin.ping:
+
+  handlers:
+    - name: Reload SSH
+      ansible.builtin.systemd_service:
+        name: ssh
+        state: reloaded

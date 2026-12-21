@@ -1,0 +1,10 @@
+# Inventory for baseline.yml. Copy it into your private project and fill in your values.
+new:
+  hosts:
+    newbox:
+      ansible_host: 192.168.1.50
+      ansible_user: <you> # the user you created when installing; it needs sudo
+  vars:
+    baseline_ssh_public_key: ~/.ssh/id_ed25519.pub
+    baseline_lan: 192.168.1.0/24 # only addresses in here may connect over SSH
+    baseline_timezone: Etc/UTC
