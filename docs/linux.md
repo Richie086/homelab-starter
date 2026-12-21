@@ -62,6 +62,7 @@ Click the Claude icon at the top right of the editor and sign in. Follow [workin
 | Find your subnet | `ip -4 route`, a line like `192.168.1.0/24 dev ...` |
 | Scan | `python3 scripts/scan.py 192.168.1.0/24` |
 | Scan with MAC addresses | add `--sudo`, and run it yourself in the terminal |
+| Microphone for [voice](voice.md) | your sound settings: the right input device chosen and not muted |
 | Get a new address from the router | reconnect the network, or `nmcli connection up "<name>"`; clear DNS answers with `resolvectl flush-caches` |
 | Set a fixed address | your network settings, the connection, IPv4, **Manual**; **Automatic** to undo. `nmcli connection show --active` lists connection names |
 

@@ -69,6 +69,7 @@ Read [keys that need you](keys.md), with these differences.
 | Find your subnet | `ipconfig getifaddr en0` (Wi-Fi on most Macs): for `192.168.1.23` it's usually `192.168.1.0/24` |
 | Scan | `python3 scripts/scan.py 192.168.1.0/24` |
 | Scan with MAC addresses | add `--sudo`, and run it yourself in the terminal |
+| Microphone for [voice](voice.md) | System Settings, Privacy & Security, Microphone: **Visual Studio Code** on |
 | Get a new address from the router | System Settings, Network, your connection, Details, TCP/IP, **Renew DHCP Lease**; clear DNS answers with `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder` |
 | Set a fixed address | System Settings, Network, your connection, Details, TCP/IP, **Configure IPv4: Manually**; **Using DHCP** to undo |
 
