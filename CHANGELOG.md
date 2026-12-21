@@ -11,6 +11,7 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 - A half-page script for first testers: what to do, note down and send back.
 - `doctor.py --report`: setup state to paste into a stuck issue, without names or paths.
 - Knowledge checks with hidden answers, and a `/quiz` skill.
+- **Security:** Ansible playbook that baselines a new Ubuntu or Debian machine (key-only SSH, firewall, automatic security updates).
 - Guide to choosing a NAS, with snapshots, replication and an off-site copy.
 - A costs page, and "Paid" labels where paid products are recommended.
 - "I got stuck here" issue template and an external link check in CI.

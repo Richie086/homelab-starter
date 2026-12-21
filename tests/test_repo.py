@@ -60,3 +60,17 @@ def test_every_quiz_question_has_an_answer():
     questions = re.findall(r"^\*\*\d+\. .+\*\*$", quiz, re.MULTILINE)
     answers = re.findall(r"<summary>Answer</summary>\n\n\S.*\n\n</details>", quiz)
     assert questions and len(questions) == len(answers)
+
+
+def test_baseline_playbook_cannot_shut_you_out():
+    play = read(ROOT / "templates/ansible/baseline.yml")
+    order = [
+        "Check that the firewall will not shut you out",
+        "ansible.posix.authorized_key",
+        "PasswordAuthentication no",
+        "rule: allow",
+        "state: enabled",
+    ]
+    positions = [play.index(step) for step in order]
+    assert positions == sorted(positions)
+    assert "validate: /usr/sbin/sshd -t -f %s" in play

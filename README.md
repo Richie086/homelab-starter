@@ -93,6 +93,7 @@ This repo uses no secrets and has no Vault paths. Don't add any.
 - [ ] Automation guide's steps tried
 - [ ] Recovery steps in "when it breaks" rehearsed
 - [ ] `/checkup` tried against real scans
+- [ ] Baseline playbook tried on a real machine (tried on an Ubuntu 26.04 VM)
 - [x] Break-on-purpose exercise (commit refusals tried; the push refusal not yet)
 - [x] Knowledge checks (`/quiz` not tried by a learner yet)
 - [ ] Walked through on a clean Linux machine
