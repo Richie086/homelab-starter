@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 ## [Unreleased]
 
 ### Changed
+- README: a note for Alicia with the steps to install Git, clone this repo and run the Windows install script.
 - Voice guide: dictation with the microphone button is tried on Ubuntu, and the guide leads with it.
 - **Security:** pre-commit hooks are pinned to commit SHAs, here and in the template.
 

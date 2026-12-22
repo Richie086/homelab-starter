@@ -10,7 +10,23 @@ Pick your system and follow its page to the end. It finishes with Claude open in
 - **[macOS](docs/macos.md)**
 - **[Windows](docs/windows.md)**
 
-**New on Windows?** Run [scripts/install-windows.ps1](scripts/install-windows.ps1) in PowerShell. It installs Git, VS Code, Claude Code and the Claude Code extension for VS Code in one go: `powershell -ExecutionPolicy Bypass -File .\scripts\install-windows.ps1`. If anything goes wrong, tell me.
+**For Alicia:** here is how to install VS Code, Claude Code and the Claude Code extension for VS Code on Windows. The script lives in this repo, so first copy ("clone") the repo to your computer. In PowerShell, one line at a time:
+
+```powershell
+winget install --id Git.Git
+```
+
+Close PowerShell and open it again, then:
+
+```powershell
+mkdir "$env:USERPROFILE\Repositories\own" -Force
+cd "$env:USERPROFILE\Repositories\own"
+git clone https://github.com/Richie086/homelab-starter.git
+cd homelab-starter
+powershell -ExecutionPolicy Bypass -File .\scripts\install-windows.ps1
+```
+
+`git clone` makes a folder called `homelab-starter` with everything in it. If it asks you to sign in to GitHub, do that in the window that opens. If anything goes wrong, tell me.
 
 Then type **`/setup`**. Claude takes you through the rest, one step at a time.
 
