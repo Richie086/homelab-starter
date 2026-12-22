@@ -11,6 +11,7 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 
 ### Added
 - YubiKey guide for beginners: what it is and why it helps, the PIN and two keys, and adding a key to Google and to Bitwarden. Optional, not tried yet.
+- README: a flow diagram of the path from opening the repo to finishing `/setup`.
 - Beginner help: terminal words in the glossary, a "command not found" fix, a "you're done when" check on each system page, a "Stuck?" box in the README, and a paid-plan warning at the top of each system page.
 - `scripts/install-windows.ps1`: installs Git, VS Code, Claude Code and its VS Code extension with winget. Not tried on Windows yet.
 - Optional voice guide: dictation in the Claude panel, with safety habits and what hearing replies takes. Not tried yet.
