@@ -39,21 +39,21 @@ def test_debian_detection(info, expected):
 
 def test_refuses_non_debian(monkeypatch, capsys):
     monkeypatch.setattr(il, "os_release", lambda: {"ID": "fedora"})
-    monkeypatch.setattr(il.os, "geteuid", lambda: 1000)
+    monkeypatch.setattr(il.os, "geteuid", lambda: 1000, raising=False)
     assert il.main(["--dry-run"]) == 2
     assert "Ubuntu and Debian" in capsys.readouterr().out
 
 
 def test_refuses_root(monkeypatch, capsys):
     monkeypatch.setattr(il, "os_release", lambda: {"ID": "ubuntu"})
-    monkeypatch.setattr(il.os, "geteuid", lambda: 0)
+    monkeypatch.setattr(il.os, "geteuid", lambda: 0, raising=False)
     assert il.main(["--dry-run"]) == 2
     assert "not root" in capsys.readouterr().out
 
 
 def test_dry_run_changes_nothing(monkeypatch, capsys):
     monkeypatch.setattr(il, "os_release", lambda: {"ID": "ubuntu"})
-    monkeypatch.setattr(il.os, "geteuid", lambda: 1000)
+    monkeypatch.setattr(il.os, "geteuid", lambda: 1000, raising=False)
     assert il.main(["--dry-run"]) == 0  # any subprocess call would raise
     out = capsys.readouterr().out
     assert "nothing changed" in out and "VS Code" in out
@@ -61,7 +61,7 @@ def test_dry_run_changes_nothing(monkeypatch, capsys):
 
 def test_declining_changes_nothing(monkeypatch):
     monkeypatch.setattr(il, "os_release", lambda: {"ID": "ubuntu"})
-    monkeypatch.setattr(il.os, "geteuid", lambda: 1000)
+    monkeypatch.setattr(il.os, "geteuid", lambda: 1000, raising=False)
     monkeypatch.setattr("builtins.input", lambda _: "n")
     assert il.main([]) == 1
 
@@ -82,7 +82,7 @@ def test_sources_pin_signing_keys():
 
 def test_failed_step_reports_and_stops(monkeypatch, capsys):
     monkeypatch.setattr(il, "os_release", lambda: {"ID": "ubuntu"})
-    monkeypatch.setattr(il.os, "geteuid", lambda: 1000)
+    monkeypatch.setattr(il.os, "geteuid", lambda: 1000, raising=False)
     plan = il.Plan()
     plan.add("first", lambda: (_ for _ in ()).throw(subprocess.CalledProcessError(1, "x")))
     plan.add("second", lambda: pytest.fail("ran after a failure"))
