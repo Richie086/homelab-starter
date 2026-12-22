@@ -2,6 +2,8 @@
 
 Written for Ubuntu and Debian. On other distributions use your package manager.
 
+**Paid:** Claude Code needs a paid Claude plan or a Console account. Read [costs](costs.md) before you sign in.
+
 ## 1. VS Code
 
 Download the `.deb` from <https://code.visualstudio.com/download>, then, in the download folder:
@@ -53,6 +55,8 @@ VS Code asks whether you trust the folder. Read `CLAUDE.md` and `.claude/` first
 ## 5. Open Claude
 
 Click the Claude icon at the top right of the editor and sign in. Follow [working with Claude](working-with-claude.md), then type `/setup`.
+
+**You're done when** the Claude panel opens in VS Code, you are signed in, and `python3 scripts/doctor.py` finishes with nothing marked `FAIL`. Then type `/setup`.
 
 ## Linux notes
 

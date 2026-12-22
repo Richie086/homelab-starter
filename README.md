@@ -28,6 +28,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-windows.ps1
 
 `git clone` makes a folder called `homelab-starter` with everything in it. If it asks you to sign in to GitHub, do that in the window that opens. If anything goes wrong, tell me.
 
+**Stuck?** Run `python3 scripts/doctor.py --report` (Windows: `py scripts\doctor.py --report`) and paste the output into an issue. It leaves out names and paths; read it before you post, and never include passwords, codes or keys.
+
 Then type **`/setup`**. Claude takes you through the rest, one step at a time.
 
 Asked to try this out? Read [the tester page](docs/tester.md) first.
@@ -53,6 +55,9 @@ Prefer reading? Follow these in order:
 | **CI** | checks GitHub runs on every pull request |
 | **Ruleset** | GitHub's rules for what may change `main` |
 | **Subnet** | your home network's address range, like `192.168.1.0/24` |
+| **Terminal** | a window where you type commands (PowerShell on Windows); it only finds new programs after you close and reopen it |
+| **`cd`** | "change directory": move into a folder |
+| **PATH** | the list of folders the terminal looks in for programs |
 | **DNS** | turns names into addresses; the server that does it is your resolver |
 | **DHCP** | hands each device its address |
 
