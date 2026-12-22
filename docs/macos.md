@@ -2,6 +2,8 @@
 
 macOS 13 or later, Apple silicon or Intel. These steps have not been run on a real Mac yet; please open an issue where they're wrong.
 
+**Paid:** Claude Code needs a paid Claude plan or a Console account. Read [costs](costs.md) before you sign in.
+
 ## 1. Homebrew
 
 Homebrew installs the tools below. Follow <https://brew.sh>, and read the lines it prints at the end: they put `brew` on your `PATH`.
@@ -47,6 +49,8 @@ VS Code asks whether you trust the folder. Read `CLAUDE.md` and `.claude/` first
 ## 5. Open Claude
 
 Click the Claude icon at the top right of the editor and sign in. Follow [working with Claude](working-with-claude.md) (use `Cmd` where it says `Ctrl`), then type `/setup`.
+
+**You're done when** the Claude panel opens in VS Code, you are signed in, and `python3 scripts/doctor.py` finishes with nothing marked `FAIL`. Then type `/setup`.
 
 ## Keys on a Mac
 

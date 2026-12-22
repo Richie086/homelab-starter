@@ -2,6 +2,8 @@
 
 Windows 10 (1809 or later) or 11.
 
+**Paid:** Claude Code needs a paid Claude plan or a Console account. Read [costs](costs.md) before you sign in.
+
 ## Native Windows or WSL2?
 
 Use **native Windows** to start. WSL2 (Linux inside Windows) sits on its own virtual network by default, so a scan from it won't see your home network. You can add WSL2 later for server work; then follow [the Linux page](linux.md) inside it and keep scanning from Windows.
@@ -51,6 +53,8 @@ Keep it on a local drive, outside OneDrive, so your scan reports aren't uploaded
 ## 4. Open Claude
 
 Click the Claude icon at the top right of the editor and sign in. Follow [working with Claude](working-with-claude.md), then type `/setup`.
+
+**You're done when** the Claude panel opens in VS Code, you are signed in, and `py scripts\doctor.py` finishes with nothing marked `FAIL`. Then type `/setup`.
 
 ## Windows notes
 

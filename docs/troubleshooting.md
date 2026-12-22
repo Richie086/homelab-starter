@@ -51,6 +51,10 @@ Only one DHCP server should answer on your network.
 
 Locked out of a server over SSH? Use its own screen and keyboard, or your provider's web console (or its rescue mode, if you have no local password), and add the new public key there.
 
+## `git` or `claude` is not found
+
+You installed it, but the terminal says "command not found" (or "not recognized"). Close the terminal **and** VS Code, then open them again: a terminal only learns about new programs when it starts. Still missing? Run `git --version`; if that works and `claude` doesn't, you only need the extension, not the command (see your system's page). On Windows, `python` opening the Microsoft Store means use `py` instead.
+
 ## Still stuck?
 
 Undo the last change, one thing at a time. Ask Claude about error messages, but leave out passwords, codes and keys.
