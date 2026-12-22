@@ -49,5 +49,10 @@ Type the PIN only into your system's or browser's own prompt, never into a chat,
 
 - [Add a key to Google](yubikey-google.md)
 - [Add a key to a password manager (Bitwarden)](yubikey-bitwarden.md)
+- [Sign in without a password](yubikey-passwordless.md)
+- [Use it with your phone](yubikey-phone.md)
+- [Proxmox sign-in](yubikey-proxmox.md)
+- [Windows sign-in](yubikey-windows.md)
+- [Sign your GitHub commits](yubikey-commits.md)
 - [Everything else: signing commits, other accounts, Vault, your computer](yubikey.md)
 - [Lost a key?](troubleshooting.md#lost-security-key)
