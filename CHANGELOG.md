@@ -9,6 +9,7 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 - **Security:** pre-commit hooks are pinned to commit SHAs, here and in the template.
 
 ### Added
+- `scripts/install-windows.ps1`: installs Git, VS Code, Claude Code and its VS Code extension with winget. Not tried on Windows yet.
 - Optional voice guide: dictation in the Claude panel, with safety habits and what hearing replies takes. Not tried yet.
 - A half-page script for first testers: what to do, note down and send back.
 - `doctor.py --report`: setup state to paste into a stuck issue, without names or paths.

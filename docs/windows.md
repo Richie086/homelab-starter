@@ -8,6 +8,8 @@ Use **native Windows** to start. WSL2 (Linux inside Windows) sits on its own vir
 
 ## 1. VS Code and tools
 
+**Shortcut:** [scripts/install-windows.ps1](../scripts/install-windows.ps1) installs Git, VS Code, Claude Code and the Claude Code extension in one run (it needs a copy of this repo; otherwise use the commands below). It has not been tried on Windows yet.
+
 In **PowerShell** (not as Administrator), one line at a time:
 
 ```powershell

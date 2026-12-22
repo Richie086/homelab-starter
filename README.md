@@ -10,6 +10,8 @@ Pick your system and follow its page to the end. It finishes with Claude open in
 - **[macOS](docs/macos.md)**
 - **[Windows](docs/windows.md)**
 
+**New on Windows?** Run [scripts/install-windows.ps1](scripts/install-windows.ps1) in PowerShell. It installs Git, VS Code, Claude Code and the Claude Code extension for VS Code in one go: `powershell -ExecutionPolicy Bypass -File .\scripts\install-windows.ps1`. If anything goes wrong, tell me.
+
 Then type **`/setup`**. Claude takes you through the rest, one step at a time.
 
 Asked to try this out? Read [the tester page](docs/tester.md) first.
