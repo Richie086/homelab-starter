@@ -2,6 +2,8 @@
 
 Skip this if you don't have one; nothing else here needs it. If you do, it is one of the best security upgrades you can make: a sign-in tied to the real website can't be phished, and using the key needs your touch. Other FIDO2 keys mostly work the same way. **Paid hardware** ([costs](costs.md)).
 
+New to YubiKeys? Start with [what it is and why bother](yubikey-start.md), then add it to [Google](yubikey-google.md) or [Bitwarden](yubikey-bitwarden.md).
+
 Menus change. If a screen doesn't match, follow the vendor's page linked in that section.
 
 > **Not tried yet.** These steps haven't been tested, and a mistake can lock you out. Keep another way in until you have checked each one.
