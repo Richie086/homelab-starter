@@ -10,6 +10,7 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 - **Security:** pre-commit hooks are pinned to commit SHAs, here and in the template.
 
 ### Added
+- `CONTRIBUTING.md`: the repo takes feedback through issues only for now, and says what never to post.
 - Beginner help: terminal words in the glossary, a "command not found" fix, a "you're done when" check on each system page, a "Stuck?" box in the README, and a paid-plan warning at the top of each system page.
 - `scripts/install-windows.ps1`: installs Git, VS Code, Claude Code and its VS Code extension with winget. Not tried on Windows yet.
 - Optional voice guide: dictation in the Claude panel, with safety habits and what hearing replies takes. Not tried yet.
