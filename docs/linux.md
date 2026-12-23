@@ -4,6 +4,8 @@ Written for Ubuntu and Debian. On other distributions use your package manager.
 
 **Paid:** Claude Code needs a paid Claude plan or a Console account. Read [costs](costs.md) before you sign in.
 
+**Shortcut:** `python3 scripts/install_linux.py` installs everything in sections 1 to 3 (VS Code, Git, Python tools, `gh`, Chrome, Claude Code and its extension) after showing you the plan and asking. Add `--dry-run` to see the plan without changing anything. You need a copy of this repo first (section 4); otherwise follow the steps below. It has not been tried on a clean machine yet.
+
 ## 1. VS Code
 
 Download the `.deb` from <https://code.visualstudio.com/download>, then, in the download folder:
