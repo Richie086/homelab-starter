@@ -91,9 +91,14 @@ def sudo(*cmd: str, stdin: str | None = None) -> None:
 
 
 def download(url: str) -> str:
-    fd, path = tempfile.mkstemp(prefix="homelab-")
-    with urllib.request.urlopen(url, timeout=120) as resp, os.fdopen(fd, "wb") as out:
-        shutil.copyfileobj(resp, out)
+    _, suffix = os.path.splitext(os.path.basename(url.split("?", 1)[0]))
+    fd, path = tempfile.mkstemp(prefix="homelab-", suffix=suffix)
+    try:
+        with os.fdopen(fd, "wb") as out, urllib.request.urlopen(url, timeout=120) as resp:
+            shutil.copyfileobj(resp, out)
+    except BaseException:
+        os.unlink(path)
+        raise
     return path
 
 
