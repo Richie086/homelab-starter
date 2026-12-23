@@ -12,6 +12,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ui
+
 REPORTS = Path(__file__).resolve().parent.parent / "reports"
 HEADER = "# Network inventory: "
 
@@ -116,9 +119,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     added, missing = compare(old, new)
-    print(f"{clean(net)}: {older.stem} compared with {newer.stem}")
+    print(ui.paint(f"{clean(net)}: {older.stem} compared with {newer.stem}", ui.CYAN, True))
     for title, hosts in (("New", added), ("Missing", missing)):
-        print(f"{title} devices: {len(hosts)}")
+        print(ui.paint(f"{title} devices: {len(hosts)}", ui.GREEN if title == "New" else ui.YELLOW, True))
         for host in hosts:
             print(describe(host))
     # The scanning computer never has a MAC in its own scan, so one is normal.

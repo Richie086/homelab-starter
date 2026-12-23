@@ -11,6 +11,10 @@ import json
 import re
 import subprocess
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ui
 
 RULESET = "default-branch-integrity"
 ACTIONS_APP_ID = 15368  # only GitHub Actions may report a required check
@@ -144,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:
     checks = [] if args.no_check else args.check or ["ci"]
     ruleset = build_ruleset(args.approvals, checks, not args.no_signatures)
     if not args.apply:
-        print(f"Dry run. On {args.repo} this would turn auto-merge off, make the Actions token")
+        print(ui.paint(f"Dry run. On {args.repo} this would turn auto-merge off, make the Actions token", ui.YELLOW, True))
         print("read-only, turn on Dependabot alerts (and secret scanning if public),")
         print("and set this ruleset:")
         print(json.dumps(ruleset, indent=2))
@@ -166,7 +170,7 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 1
-    print(f"Protected {args.repo}. Check it under Settings, Rules.")
+    print(ui.paint(f"Protected {args.repo}. Check it under Settings, Rules.", ui.GREEN, True))
     return 0
 
 
