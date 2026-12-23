@@ -11,6 +11,7 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 - **Security:** pre-commit hooks are pinned to commit SHAs, here and in the template.
 
 ### Added
+- YubiKey guide pages for passwordless sign-in, phones, Proxmox, Windows sign-in and commit signing. Optional, not tried yet.
 - `scripts/install_linux.py`: installs the tutorial's prerequisites on Ubuntu and Debian, with a neon terminal style (`scripts/ui.py`). `--dry-run` shows the plan. Not tried on a clean machine yet.
 - YubiKey guide for beginners: what it is and why it helps, the PIN and two keys, and adding a key to Google and to Bitwarden. Optional, not tried yet.
 - README: a flow diagram of the path from opening the repo to finishing `/setup`.
