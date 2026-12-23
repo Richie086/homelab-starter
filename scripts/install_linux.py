@@ -22,7 +22,7 @@ import tempfile
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import ui
+import ui  # noqa: E402
 
 KEYRINGS = "/etc/apt/keyrings"
 GH_KEY = "https://cli.github.com/packages/githubcli-archive-keyring.gpg"
