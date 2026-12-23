@@ -5,12 +5,17 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 ## [Unreleased]
 
 ### Changed
+- `doctor.py`, `scan.py`, `checkup.py` and `protect_repo.py` use the neon terminal style. Plain output is unchanged when piped, with `NO_COLOR`, and for `--report`.
 - README: a note for Alicia with the steps to install Git, clone this repo and run the Windows install script.
 - Voice guide: dictation with the microphone button is tried on Ubuntu, and the guide leads with it.
 - **Security:** pre-commit hooks are pinned to commit SHAs, here and in the template.
 
 ### Added
 - `CONTRIBUTING.md`: the repo takes feedback through issues only for now, and says what never to post.
+- YubiKey guide pages for passwordless sign-in, phones, Proxmox, Windows sign-in and commit signing. Optional, not tried yet.
+- `scripts/install_linux.py`: installs the tutorial's prerequisites on Ubuntu and Debian, with a neon terminal style (`scripts/ui.py`). `--dry-run` shows the plan. Not tried on a clean machine yet.
+- YubiKey guide for beginners: what it is and why it helps, the PIN and two keys, and adding a key to Google and to Bitwarden. Optional, not tried yet.
+- README: a flow diagram of the path from opening the repo to finishing `/setup`.
 - Beginner help: terminal words in the glossary, a "command not found" fix, a "you're done when" check on each system page, a "Stuck?" box in the README, and a paid-plan warning at the top of each system page.
 - `scripts/install-windows.ps1`: installs Git, VS Code, Claude Code and its VS Code extension with winget. Not tried on Windows yet.
 - Optional voice guide: dictation in the Claude panel, with safety habits and what hearing replies takes. Not tried yet.

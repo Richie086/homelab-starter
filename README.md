@@ -29,6 +29,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-windows.ps1
 `git clone` makes a folder called `homelab-starter` with everything in it. If it asks you to sign in to GitHub, do that in the window that opens. If anything goes wrong, tell me.
 
 **Stuck?** Run `python3 scripts/doctor.py --report` (Windows: `py scripts\doctor.py --report`) and paste the output into an issue. It leaves out names and paths; read it before you post, and never include passwords, codes or keys. See [CONTRIBUTING.md](CONTRIBUTING.md) for what the repo accepts.
+**New on Linux (Ubuntu or Debian)?** After you clone the repo, `python3 scripts/install_linux.py --dry-run` shows what the installer would do; drop `--dry-run` to run it.
+
+**Stuck?** Run `python3 scripts/doctor.py --report` (Windows: `py scripts\doctor.py --report`) and paste the output into an issue. It leaves out names and paths; read it before you post, and never include passwords, codes or keys.
 
 Then type **`/setup`**. Claude takes you through the rest, one step at a time.
 
@@ -42,6 +45,32 @@ Prefer reading? Follow these in order:
 4. [Git habits](docs/git-safety.md), then [issues, boards and Actions](docs/github-history.md); [break it on purpose](docs/break-it.md) to see it work
 5. [Scan your network](docs/scan.md)
 6. [The foundations](docs/foundations.md), including [backups](docs/backups.md) and [secrets and Vault](docs/secrets.md); keep [when it breaks](docs/troubleshooting.md) handy
+
+## How it flows
+
+```mermaid
+flowchart TD
+    A["Open the repo on GitHub<br/>README: Start here"] --> B{"Pick your system"}
+    B --> L["Linux"]
+    B --> M["macOS"]
+    B --> W["Windows"]
+    W -.-> X["Shortcut: scripts/install-windows.ps1<br/>one run instead of the install step"]
+    L --> I["Install VS Code, Git and tools,<br/>then the Claude Code extension"]
+    M --> I
+    W --> I
+    I --> G["Get the repo:<br/>Use this template, then clone your copy"]
+    X -.-> G
+    G --> O["Open the folder in VS Code<br/>read CLAUDE.md first, then trust it"]
+    O --> C["Sign in to Claude<br/>needs a paid plan, see costs"]
+    C --> U["Type /setup"]
+    U --> S1["1 Check the workspace"] --> S2["2 Your rules"] --> S3["3 Lock the doors"] --> S4["4 Git habits"]
+    S4 --> S5["5 Scan your network"] -.-> S6["6 Read the report"] -.-> S7["7 Foundations"] -.-> S8["8 One project at a time"]
+    H["Stuck anywhere?<br/>run doctor.py --report and<br/>paste it into an issue"]
+    classDef opt stroke-dasharray: 5 5
+    class X,S5,S6,S7,H opt
+```
+
+Dashed boxes are optional or a shortcut. Extras (voice, YubiKey, alerts) are offered once, any time.
 
 ## Words used here
 
