@@ -15,6 +15,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ui
+
 OK, WARN, FAIL = "ok", "warn", "FAIL"
 REPO = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]*)/[A-Za-z0-9_.-]+")
 
@@ -166,8 +169,12 @@ def check(args: argparse.Namespace) -> int:
     if args.report:
         print(report(results, args.repo))
     else:
+        if ui.color_on():
+            ui.banner("HOMELAB // STARTER", "doctor")
+            print()
+        tint = {OK: ui.GREEN, WARN: ui.YELLOW, FAIL: ui.RED}
         for state, name, fix in results:
-            print(f"{state:4}  {name}" + ("" if state == OK else f"  ->  {fix}"))
+            print(ui.paint(f"{state:4}", tint[state], True) + f"  {name}" + ("" if state == OK else f"  ->  {fix}"))
     return 1 if any(state == FAIL for state, _, _ in results) else 0
 
 

@@ -14,6 +14,9 @@ import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ui
+
 PRIVATE = [ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")]
 MAX_ADDRESSES = 1024
 REPORTS = Path(__file__).resolve().parent.parent / "reports"
@@ -145,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:
     stem = REPORTS / f"scan-{now:%Y%m%d-%H%M%S}"
     write_private(stem.with_suffix(".md"), to_markdown(str(net), hosts, f"{now:%Y-%m-%d %H:%M}"))
     write_private(stem.with_suffix(".json"), json.dumps(hosts, indent=2))
-    print(f"{len(hosts)} devices. Report: {stem}.md")
+    print(ui.paint(f"{len(hosts)} devices. Report: {stem}.md", ui.GREEN, True))
     return 0
 
 
