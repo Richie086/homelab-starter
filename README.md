@@ -28,6 +28,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-windows.ps1
 
 `git clone` makes a folder called `homelab-starter` with everything in it. If it asks you to sign in to GitHub, do that in the window that opens. If anything goes wrong, tell me.
 
+**Stuck?** Run `python3 scripts/doctor.py --report` (Windows: `py scripts\doctor.py --report`) and paste the output into an issue. It leaves out names and paths; read it before you post, and never include passwords, codes or keys. See [CONTRIBUTING.md](CONTRIBUTING.md) for what the repo accepts.
 **New on Linux (Ubuntu or Debian)?** After you clone the repo, `python3 scripts/install_linux.py --dry-run` shows what the installer would do; drop `--dry-run` to run it.
 
 **Stuck?** Run `python3 scripts/doctor.py --report` (Windows: `py scripts\doctor.py --report`) and paste the output into an issue. It leaves out names and paths; read it before you post, and never include passwords, codes or keys.
