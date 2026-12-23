@@ -19,6 +19,7 @@ def no_side_effects(monkeypatch):
 
     monkeypatch.setattr(subprocess, "run", boom)
     monkeypatch.setattr(il.urllib.request, "urlopen", boom)
+    monkeypatch.setattr(il.os, "geteuid", lambda: 1000, raising=False)
 
 
 def test_os_release_parses_quotes(tmp_path):
