@@ -151,7 +151,7 @@ def build_plan(chrome: bool, claude_cli: bool) -> Plan:
     plan.add(
         "Install pre-commit with pipx",
         lambda: (
-            subprocess.run(["pipx", "install", "pre-commit"], check=True),
+            subprocess.run(["pipx", "install", "--force", "pre-commit"], check=True),
             subprocess.run(["pipx", "ensurepath"], check=True),
         ),
     )
