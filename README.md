@@ -91,7 +91,7 @@ Dashed boxes are optional or a shortcut. Extras (voice, YubiKey, alerts) are off
 | **DNS** | turns names into addresses; the server that does it is your resolver |
 | **DHCP** | hands each device its address |
 
-Optional extras, any time: [talk to Claude by voice](docs/voice.md), [check yourself](docs/quiz.md) or `/quiz`, [choosing a NAS](docs/nas.md), [browser and app automation](docs/automation.md), [a YubiKey](docs/yubikey.md), [comfortable VS Code](docs/vscode-comfort.md), [sounds and reminders](docs/alerts.md), [Ansible](docs/ansible.md), [monitoring with Netdata](docs/monitoring.md), [other AI assistants](docs/other-assistants.md) and [Obsidian notes with Claude and Hermes](docs/obsidian.md).
+Optional extras, any time: [talk to Claude by voice](docs/voice.md), [check yourself](docs/quiz.md) or `/quiz`, [choosing a NAS](docs/nas.md), [browser and app automation](docs/automation.md), [a YubiKey](docs/yubikey.md), [comfortable VS Code](docs/vscode-comfort.md), [sounds and reminders](docs/alerts.md), [Ansible](docs/ansible.md), [monitoring with Netdata](docs/monitoring.md), [other AI assistants](docs/other-assistants.md), [Obsidian notes with Claude and Hermes](docs/obsidian.md) and [skills and MCP servers](docs/skills-and-mcp.md).
 
 ## Before you begin
 
