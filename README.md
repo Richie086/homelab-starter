@@ -10,7 +10,7 @@ Pick your system and follow its page to the end. It finishes with Claude open in
 - **[macOS](docs/macos.md)**
 - **[Windows](docs/windows.md)**
 
-**For Alicia:** here is how to install VS Code, Claude Code and the Claude Code extension for VS Code on Windows. The script lives in this repo, so first copy ("clone") the repo to your computer. In PowerShell, one line at a time:
+**For Alicia:** here is how to install VS Code, Claude Code and the Claude Code extension for VS Code on Windows. The script lives in this repo, so first copy ("clone") the repo to your computer ([cloning on any system](docs/clone.md)). In PowerShell, one line at a time:
 
 ```powershell
 winget install --id Git.Git
@@ -29,6 +29,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-windows.ps1
 `git clone` makes a folder called `homelab-starter` with everything in it. If it asks you to sign in to GitHub, do that in the window that opens. If anything goes wrong, tell me.
 
 **Stuck?** Run `python3 scripts/doctor.py --report` (Windows: `py scripts\doctor.py --report`) and paste the output into an issue. It leaves out names and paths; read it before you post, and never include passwords, codes or keys. See [CONTRIBUTING.md](CONTRIBUTING.md) for what the repo accepts.
+**New to cloning?** [How to clone a repo](docs/clone.md) covers Windows, macOS and Linux.
 **New on Linux (Ubuntu or Debian)?** After you clone the repo, `python3 scripts/install_linux.py --dry-run` shows what the installer would do; drop `--dry-run` to run it.
 
 **Stuck?** Run `python3 scripts/doctor.py --report` (Windows: `py scripts\doctor.py --report`) and paste the output into an issue. It leaves out names and paths; read it before you post, and never include passwords, codes or keys.
@@ -77,7 +78,7 @@ Dashed boxes are optional or a shortcut. Extras (voice, YubiKey, alerts) are off
 | Word | Meaning |
 |---|---|
 | **Repository (repo)** | a project folder whose history Git records |
-| **Clone** | download your own working copy |
+| **Clone** | download your own working copy ([how](docs/clone.md)) |
 | **Commit** | a saved, described set of changes |
 | **Branch** | a separate line of work; `main` is the one that counts |
 | **Pull request (PR)** | "please review and merge my branch" |
@@ -108,6 +109,7 @@ The scripts' tests run on Linux, macOS and Windows in CI. The install steps have
 | Path | What it is |
 |---|---|
 | `docs/linux.md`, `docs/macos.md`, `docs/windows.md` | install and first run, per system |
+| `docs/clone.md` | how to clone a repo |
 | `.claude/skills/setup/` | the guided `/setup` flow |
 | `docs/quiz.md`, `/quiz` | knowledge checks |
 | `templates/` | rules, `/feature` skill, hooks and settings to copy |
