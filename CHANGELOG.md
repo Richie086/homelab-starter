@@ -11,6 +11,7 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 - **Security:** pre-commit hooks are pinned to commit SHAs, here and in the template.
 
 ### Added
+- README: lists the GitHub security protections turned on for this repo. **Security:** Dependabot security updates are now enabled.
 - `docs/skills-and-mcp.md`: optional guide to installing Claude skills (with Matt Pocock's as the example) and MCP servers safely. Written from the tools' docs; not tried yet.
 - `docs/obsidian.md`: optional guide to documenting your lab in Obsidian with Claude and with Hermes Agent. Written from the tools' docs; not tried yet.
 - `docs/clone.md`: how to clone a repo on Windows, macOS and Linux, with common errors. Not tried by a first-time learner yet.

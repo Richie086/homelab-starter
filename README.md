@@ -134,6 +134,8 @@ The hooks are pinned to commits, and Dependabot doesn't update them here. Now an
 
 This repo uses no secrets and has no Vault paths. Don't add any.
 
+GitHub protections on this repo: secret scanning and push protection, Dependabot alerts and security updates, and Dependabot version updates for GitHub Actions and Python packages (monthly, see `.github/dependabot.yml`). gitleaks also runs as a pre-commit hook and in CI. To check them: Settings, then Code security.
+
 ## Current status
 
 - [x] Linux, macOS and Windows install guides
