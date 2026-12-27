@@ -11,6 +11,7 @@ Format: [Keep a Changelog](https://keepachangelog.com).
 - **Security:** pre-commit hooks are pinned to commit SHAs, here and in the template.
 
 ### Added
+- `docs/clone.md`: how to clone a repo on Windows, macOS and Linux, with common errors. Not tried by a first-time learner yet.
 - `CONTRIBUTING.md`: the repo takes feedback through issues only for now, and says what never to post.
 - YubiKey guide pages for passwordless sign-in, phones, Proxmox, Windows sign-in and commit signing. Optional, not tried yet.
 - `scripts/install_linux.py`: installs the tutorial's prerequisites on Ubuntu and Debian, with a neon terminal style (`scripts/ui.py`). `--dry-run` shows the plan. Not tried on a clean machine yet.
